@@ -419,15 +419,15 @@ html:not(.js) .sk-p-full{opacity:1!important}
   .sc-col { gap: 2.5rem; }
 }
 
-/* ---------- ITINERARY (title + direct-on-background watercolor map frame) ---------- */
+/* ---------- ITINERARY (Sujan multi-strip B&W collage -> Color on hover + distance captions) ---------- */
 .itin {
   background: var(--cream);
   border-top: 1px solid #d8d5cd;
   padding: clamp(6rem, 8.5vw, 7.5rem) max(var(--g), calc((100% - 82rem) / 2));
   display: grid;
-  grid-template-columns: minmax(25rem, 32rem) 1fr minmax(28rem, 36rem);
+  grid-template-columns: minmax(21rem, 27rem) minmax(0, 1fr);
   align-items: center;
-  gap: 2.5rem;
+  gap: clamp(3rem, 5.5vw, 5.5rem);
 }
 .itin .lbl {
   margin-bottom: 0.75rem;
@@ -435,109 +435,82 @@ html:not(.js) .sk-p-full{opacity:1!important}
 .itin .t-m {
   margin-bottom: 1.25rem;
 }
-.itin .ico {
-  width: 5rem;
-  color: #b8964d;
-  margin-bottom: 1.5rem;
-}
 .itin .p {
-  margin-bottom: 2rem;
-  font-size: 0.95rem;
-  line-height: 1.72;
-  color: #5a4a3c;
-}
-
-/* Open-Air Architectural Distance Ledger (No Pill Boxes) */
-.itin-milestones {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem 1.75rem;
-  padding: 1.15rem 0;
-  border-top: 1px solid rgba(184, 150, 77, 0.28);
-  border-bottom: 1px solid rgba(184, 150, 77, 0.28);
   margin-bottom: 2.25rem;
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--muted);
 }
-.itin-ms {
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-  padding: 0;
-  display: flex;
-  align-items: baseline;
-  gap: 0.6rem;
-  box-shadow: none;
+.itin-mosaic {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.95rem;
+  align-items: start;
 }
-.ims-num {
-  font: 400 1.3rem/1 var(--f-display);
-  color: #9c7832;
-  white-space: nowrap;
-}
-.ims-lbl {
-  font: 600 0.68rem/1.25 var(--f-head);
-  color: #6a5848;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-/* Etched Ink Heritage Map Directly on Website Cream Paper (Zero Box Border) */
-.itin .map {
-  grid-column: 3;
-  position: relative;
-  border-radius: 0;
-  overflow: visible;
-  box-shadow: none;
-  background: transparent;
-}
-.itin-wc-frame {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  overflow: visible;
-  border-radius: 0;
-  background: transparent;
-}
-.itin-wc-img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-.itin-compass {
-  position: absolute;
-  left: 5%;
-  top: 4%;
-  width: 2.35rem;
-  height: 2.35rem;
-  color: var(--gold-dk);
-  opacity: 0.78;
-  pointer-events: none;
-  z-index: 2;
-}
-.itin-pin {
-  position: absolute;
-  z-index: 2;
+.itin-card {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  pointer-events: none;
-  white-space: nowrap;
+  text-decoration: none;
+  color: inherit;
 }
-.itin-pin.is-center {
-  transform: translateX(-50%);
-  align-items: center;
-  text-align: center;
+.itin-strip {
+  width: 100%;
+  height: clamp(23rem, 32vw, 30.5rem);
+  overflow: hidden;
+  background: var(--sand);
 }
-.itin-pin-name {
-  font: 400 clamp(0.84rem, 0.96vw, 0.96rem)/1.22 var(--f-display);
+.itin-strip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  filter: grayscale(1) contrast(1.08);
+  transition: filter 0.65s var(--e-out), transform 1.1s var(--e-out);
+}
+.itin-card:hover .itin-strip img,
+.itin-card:focus-visible .itin-strip img {
+  filter: grayscale(0) contrast(1.02);
+  transform: scale(1.045);
+}
+.itin-cap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  margin-top: 0.95rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid #d8d5cd;
+}
+.itin-name {
+  font: 400 clamp(1.02rem, 1.2vw, 1.15rem)/1.22 var(--f-display);
   color: var(--espresso);
-  letter-spacing: -0.008em;
+  transition: color 0.35s var(--e-out);
 }
-.itin-pin-tag {
-  font: 400 0.68rem/1.2 var(--f-head);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+.itin-card:hover .itin-name {
   color: var(--gold-dk);
-  margin: 0.12rem 0;
+}
+.itin-dist {
+  font: 500 0.6875rem/1.2 var(--f-head);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.35s var(--e-out);
+}
+.itin-card:hover .itin-dist {
+  color: var(--espresso);
+}
+@media (max-width: 991px) {
+  .itin {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .itin-mosaic {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 0.95rem;
+  }
+  .itin-strip {
+    height: clamp(16rem, 48vw, 22rem);
+  }
 }
 
 /* ---------- GUEST SALON (Centered Upright Caslon Display Editorial Stage) ---------- */

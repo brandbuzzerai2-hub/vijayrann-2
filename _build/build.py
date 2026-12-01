@@ -732,43 +732,34 @@ def royal_expedition_section():
 </section>"""
 
 def itinerary(title_html, text, cta):
-    compass = (
-        '<svg class="itin-compass" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="0.9" aria-hidden="true">'
-        '<circle cx="18" cy="18" r="10" stroke-opacity="0.35"/>'
-        '<path d="M18 3v30M13 18h10"/>'
-        '<path d="M18 3l2.2 6h-4.4z" fill="currentColor" stroke="none"/>'
-        '<text x="18" y="2.2" text-anchor="middle" font-size="4.5" fill="currentColor" stroke="none" letter-spacing="0.1em">N</text>'
-        '</svg>'
+    landmarks = [
+        ("Amber Fort", "12 km", "assets/img/jaipur/amber-fort.jpg", "Amber Fort rising above Maota Lake and Aravalli ramparts"),
+        ("Jal Mahal", "15 km", "assets/img/jaipur/jal-mahal.jpg", "Jal Mahal water palace floating on Man Sagar Lake"),
+        ("Hawa Mahal", "19 km · Pink City", "assets/img/jaipur/hawa-mahal.jpg", "Hawa Mahal Palace of Winds terracotta facade in walled Pink City"),
+        ("City Palace", "19 km · Pink City", "assets/img/jaipur/city-palace.jpg", "Chandra Mahal tower at City Palace in the walled Pink City"),
+    ]
+    cards = "".join(
+        f'<a class="itin-card" href="{u("top-holiday-resort-in-jaipur-for-family")}">'
+        f'<div class="itin-strip"><img src="{P.R}{img_path}" alt="{e(alt)}" decoding="async"></div>'
+        f'<div class="itin-cap">'
+        f'<span class="itin-name">{e(name)}</span>'
+        f'<span class="itin-dist">{e(dist)}</span>'
+        f'</div>'
+        f'</a>'
+        for name, dist, img_path, alt in landmarks
     )
-    pins = (
-        '<div class="itin-pin" style="left:19%;top:9.5%">'
-        '<span class="itin-pin-tag">Sanctuary &middot; Kukas</span>'
-        '<span class="itin-pin-name">The Vijayran Palace</span>'
-        '</div>'
-        '<div class="itin-pin" style="left:10%;top:16%">'
-        '<span class="itin-pin-tag">12 km south</span>'
-        '<span class="itin-pin-name">Amber Fort</span>'
-        '</div>'
-        '<div class="itin-pin" style="left:73%;top:36.5%">'
-        '<span class="itin-pin-name">Jal Mahal</span>'
-        '<span class="itin-pin-tag">Man Sagar Lake &middot; 15 km</span>'
-        '</div>'
-        '<div class="itin-pin is-center" style="left:50%;top:92%">'
-        '<span class="itin-pin-name">Hawa Mahal &amp; Pink City</span>'
-        '<span class="itin-pin-tag">19 km &middot; Airport 30 km</span>'
-        '</div>'
+    return (
+        f'<section class="itin" id="itinerary">'
+        f'<div class="itin-copy">'
+        f'{ORN_L}'
+        f'<p class="lbl">Nearby Heritage</p>'
+        f'<h2 class="t-m" data-split>{title_html}</h2>'
+        f'<p class="p" data-split="text">{text}</p>'
+        f'{cta}'
+        f'</div>'
+        f'<div class="itin-mosaic" aria-label="Jaipur Heritage Landmarks from The Vijayran Palace">{cards}</div>'
+        f'</section>'
     )
-    return (f'<section class="itin" id="itinerary"><div>'
-            f'{ORN_L}'
-            f'<h2 class="t-m" data-split>{title_html}</h2>'
-            f'<p class="p" data-split="text">{text}</p>'
-            f'{cta}</div><span></span>'
-            f'<div class="map">'
-            f'<div class="itin-wc-frame">'
-            f'{compass}'
-            f'<img class="map-ill itin-wc-img" src="{P.R}assets/img/map-jaipur-etching.webp" alt="Etched heritage route map from Jaipur Pink City and Amber Fort to The Vijayran Palace in Kukas" width="1024" height="1024" fetchpriority="high" decoding="sync">'
-            f'{pins}'
-            f'</div></div></section>')
 
 def guest_voices():
     slides = ""

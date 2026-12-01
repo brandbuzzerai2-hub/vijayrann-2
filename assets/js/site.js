@@ -806,33 +806,19 @@
       });
     });
 
-    /* 10. Etched Heritage Map Frame (.itin), Compass & Pins scroll-scrubbed depth */
+    /* 10. Heritage Landmarks Horizontal Strips (.itin): staggered scroll glide */
     $$('.itin').forEach(sec => {
-      const copy = $(':scope > div:first-child', sec), mapCard = $('.map', sec), pills = $$('.itin-ms', sec), compass = $('.itin-compass', sec), pins = $$('.itin-pin', sec);
-      if (copy) gsap.fromTo(copy, { y: 48 }, { y: -24, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: 0.85 } });
-      if (mapCard) gsap.fromTo(mapCard,
-        { y: 72, scale: 0.93, opacity: 0.35 },
-        { y: -28, scale: 1.01, opacity: 1, ease: 'power2.out',
-          scrollTrigger: { trigger: sec, start: 'top 95%', end: 'bottom top', scrub: 0.85 } }
-      );
-      if (compass) {
-        gsap.fromTo(compass,
-          { rotation: -18, opacity: 0.35 },
-          { rotation: 14, opacity: 0.9, ease: 'none',
-            scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: 0.7 } }
-        );
-      }
-      if (pins.length) {
-        pins.forEach((pin, idx) => {
-          const xp = pin.classList.contains('is-center') ? -50 : 0;
-          gsap.fromTo(pin,
-            { xPercent: xp, y: 26 + (idx % 3) * 10, opacity: 0.1 },
-            { xPercent: xp, y: 0, opacity: 1, ease: 'power2.out',
-              scrollTrigger: { trigger: sec, start: 'top 86%', end: 'top 38%', scrub: 0.75 } }
+      const copy = $('.itin-copy', sec), cards = $$('.itin-card', sec);
+      if (copy) gsap.fromTo(copy, { y: 36 }, { y: -16, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: 0.85 } });
+      if (cards.length) {
+        cards.forEach((c, idx) => {
+          gsap.fromTo(c,
+            { y: 38 + (idx % 2) * 18, opacity: 0.82 },
+            { y: 0, opacity: 1, ease: 'power2.out',
+              scrollTrigger: { trigger: sec, start: 'top 92%', end: 'top 58%', scrub: 0.7 } }
           );
         });
       }
-      if (pills.length) scrubRise(pills, { any: true, trigger: $('.itin-milestones', sec), y: 24, step: 10, scale: 0.96, start: 'top 94%', end: 'top 60%', scrub: 0.7 });
     });
 
     /* 11b. Inner page headers (.ph), intro blocks, split grids & review ledgers */
