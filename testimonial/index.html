@@ -9,7 +9,7 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="The Vijayran Palace"><meta property="og:title" content="Guest Reviews &amp; Testimonials | The Vijayran Palace, Jaipur"><meta property="og:description" content="Read verified guest reviews and wedding testimonials for The Vijayran Palace by Royal Quest Resorts in Kukas, Jaipur."><meta property="og:url" content="https://www.royalquestresorts.com/testimonial/">
 <link rel="icon" href="../assets/img/crest.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..500;1,6..72,200..500&family=Hanken+Grotesk:wght@300;400;500&family=Great+Vibes&family=Italianno&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Italianno&display=swap">
 
 <link rel="stylesheet" href="../assets/css/site.css">
 
@@ -90,7 +90,13 @@
  </div>
  <div class="f-bot"><span>© <span data-year>2026</span> Royal Quest Resorts. All rights reserved.</span><span>The Vijayran Palace · Kukas, Jaipur</span></div>
 </footer>
-<div class="lightbox" aria-hidden="true"><button aria-label="Close">×</button><img alt=""></div>
+<div class="lightbox" aria-hidden="true"><button aria-label="Close">&times;</button><img alt=""></div>
+<div class="gal-lb" id="galLb" hidden role="dialog" aria-modal="true" aria-label="Gallery viewer">
+ <button type="button" class="gal-lb-close" id="galLbClose" aria-label="Close gallery viewer">&times;</button>
+ <button type="button" class="gal-lb-nav is-prev" id="galLbPrev" aria-label="Previous photo">&#8249;</button>
+ <figure class="gal-lb-fig"><img id="galLbImg" src="" alt=""><figcaption><span class="lbl" id="galLbTag"></span><p id="galLbCap"></p></figcaption></figure>
+ <button type="button" class="gal-lb-nav is-next" id="galLbNext" aria-label="Next photo">&#8250;</button>
+</div>
 <script src="../assets/vendor/gsap.min.js"></script><script src="../assets/vendor/ScrollTrigger.min.js"></script><script src="../assets/vendor/SplitText.min.js"></script>
 <script src="../assets/vendor/Draggable.min.js"></script><script src="../assets/vendor/InertiaPlugin.min.js"></script><script src="../assets/vendor/lenis.min.js"></script>
 <script src="../assets/js/site.js"></script>

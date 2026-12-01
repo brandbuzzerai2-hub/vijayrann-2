@@ -112,6 +112,41 @@ GALLERY_ALT = ["Main gate of The Vijayran Palace","Destination wedding at The Vi
                "Wedding celebrations at The Vijayran Palace","Wedding venue, The Vijayran Palace","Heritage architecture at The Vijayran Palace","Pre-wedding shoot location",
                "Day outing at The Vijayran Palace","Wedding palace in Rajasthan","Pre-wedding shoot at The Vijayran Palace"]
 
+WEDDING_GALLERY = [
+ ("mandap", "Mandap & Decor", "wedding-drive/mahalbagh-ceremony-night.jpg", "Candlelit royal courtyard ceremony beneath illuminated palace walls"),
+ ("sangeet", "Sangeet Nights", "wedding-drive/sangeet-court-twilight.jpg", "Blue-hour Sangeet dinner gala overlooking the palace facade"),
+ ("haldi", "Haldi & Mehendi", "wedding-drive/haldi-peacock-portal.jpg", "Marigold peacock archway framing the sunlit palace path"),
+ ("prewed", "Pre-Wedding", "wedding-drive/prewed-arches.jpg", "Crimson silk pre-wedding portrait framed by triple sandstone arches"),
+ ("mandap", "Mandap & Decor", "wedding-drive/mahalbagh-mandap-night.jpg", "Draped floral mandap entrance facing the illuminated Mahal Bagh"),
+ ("haldi", "Haldi & Mehendi", "wedding-drive/haldi-floral-arch.jpg", "Yellow & ivory floral wedding arch overlooking the Aravalli hills"),
+ ("sangeet", "Sangeet Nights", "wedding-drive/sangeet-chandelier-gate.jpg", "Crystal chandelier Sangeet entrance archway at night"),
+ ("prewed", "Pre-Wedding", "wedding-drive/prewed-checkered-aerial.jpg", "Aerial pre-wedding twirl across Haveli Chowk marble square"),
+ ("mandap", "Mandap & Decor", "wedding-drive/courtyard-red-carpet.jpg", "Red-carpet pheras walkway beneath canopy strings of light"),
+ ("sangeet", "Sangeet Nights", "wedding-drive/sangeet-fairylight-tunnel.jpg", "Twinkling fairy-lit botanical passage into Sangeet lawns"),
+ ("haldi", "Haldi & Mehendi", "wedding-drive/courtyard-lounge-haldi.jpg", "White-draped Mehendi & Haldi lounge beneath chhatri domes"),
+ ("mandap", "Mandap & Decor", "wedding-drive/rajmahal-chandelier-dome.jpg", "Couple beneath botanical fresco dome & crystal chandelier inside Raj Mahal"),
+ ("prewed", "Pre-Wedding", "wedding-drive/prewed-teal-fresco.jpg", "Hand-painted turquoise Sheesh chamber pre-wedding frame"),
+ ("sangeet", "Sangeet Nights", "wedding-drive/sangeet-buffet-glow.jpg", "Illuminated royal banquet dining stations for gala evenings"),
+ ("haldi", "Haldi & Mehendi", "wedding-drive/haldi-saffron-mandap.jpg", "Saffron canopy & floral brass platters arranged for Haldi"),
+ ("mandap", "Mandap & Decor", "wedding-drive/dusk-mandap-chandelier.jpg", "Dusk chandelier pavilion overlooking the illuminated palace wing"),
+ ("sangeet", "Sangeet Nights", "wedding-drive/sangeet-velvet-lounge.jpg", "Sapphire velvet lounge pavilions with brass arch lanterns"),
+ ("haldi", "Haldi & Mehendi", "wedding-drive/haldi-poolside-parasols.jpg", "Block-printed yellow parasols beside Ambar Taal infinity pool"),
+ ("prewed", "Pre-Wedding", "wedding-drive/prewed-shadow-gallery.jpg", "Sunlit sandstone colonnade shadows across checkered marble gallery"),
+ ("mandap", "Mandap & Decor", "wedding-drive/courtyard-chiavari-seating.jpg", "Gold courtyard ceremony seating framed by heritage jharokhas"),
+ ("haldi", "Haldi & Mehendi", "wedding-drive/haldi-marigold-backdrop.jpg", "Sculptural marigold portrait backdrop on the upper terrace"),
+ ("sangeet", "Sangeet Nights", "wedding-drive/sangeet-truss-stage.jpg", "Open-air Rang Mahal musical stage beneath illuminated palace facade"),
+ ("prewed", "Pre-Wedding", "wedding-drive/prewed-balcony-frame.jpg", "Sun-washed carved sandstone balcony pre-wedding embrace"),
+ ("mandap", "Mandap & Decor", "wedding-drive/palace-crest-night-feast.jpg", "Royal wedding crest banners framing the night banquet lawn"),
+ ("haldi", "Haldi & Mehendi", "wedding-drive/haldi-terrace-brunch.jpg", "Morning Haldi brunch under block-printed Rajasthan umbrellas"),
+ ("sangeet", "Sangeet Nights", "wedding-drive/sangeet-floral-sofa.jpg", "Starlit floral stage seating under midnight Aravalli skies"),
+ ("prewed", "Pre-Wedding", "wedding-drive/couple-courtyard-sunset.jpg", "Golden-hour Haveli Chowk courtyard couple portrait"),
+ ("mandap", "Mandap & Decor", "wedding-drive/courtyard-floral-canopy.jpg", "Suspended crimson floral strings cascading through the palace court"),
+ ("sangeet", "Sangeet Nights", "wedding-drive/sangeet-palace-reception.jpg", "Cocktail tables arranged across moonlit sandstone steps"),
+ ("haldi", "Haldi & Mehendi", "wedding-drive/haldi-rose-petals.jpg", "Haldi vessel surrounded by fresh rose petals for morning rituals"),
+ ("prewed", "Pre-Wedding", "wedding-drive/couple-lantern-twilight.jpg", "Candlelit string-light twilight silhouette of bride & groom"),
+ ("prewed", "Pre-Wedding", "wedding-drive/couple-chandelier-hall.jpg", "Evening couple portrait beneath crystal chandeliers in Raj Mahal"),
+]
+
 FAQ = [
  ("Where exactly is The Vijayran Palace?", "In Kukas, on NH-8 near Jaipur, in the Aravalli hills about 12 km north of Amber Fort. Address: " + ADDRESS + "."),
  ("What are the check-in and check-out times?", "Check-in is at 2:00 PM and check-out is at 11:00 AM."),
@@ -131,5 +166,61 @@ REVIEWS = [
  ("I visited with my family for a single day, and with the warmth of the hospitality we extended our stay to two nights. Even our bespoke Jain meals were prepared to perfection.", "Aditya G"),
  ("VijayRan made a Vijay on our hearts! We were overwhelmed by the warmth of the staff, loved the lavish morning breakfast spread, and danced our hearts out to Sunday night Rajasthani folk music.", "Vaibhava Chhabra"),
  ("Stayed across Courtyard and Jharoka Haveli Suites with two families—palatial exteriors, serene infinity pool, horse riding, cycling and genuinely humble service from arrival to farewell.", "Sandeep & Family"),
+]
+
+PRESS = [
+ {
+  "pub": "ELLE India",
+  "tag": "Travel & Lifestyle",
+  "date": "September 2025",
+  "title": "A Royal Sojourn: Inside The Vijayran Palace",
+  "summary": "From traditional Rajasthani thalis and organic estate harvests to floating breakfast trays beside the Aravalli hills.",
+  "url": "https://elle.in/travel/a-royal-sojourn-inside-the-vijayran-palace-10492968",
+  "cover": "assets/img/press/elle-india.jpg",
+ },
+ {
+  "pub": "ET Now Luxe",
+  "tag": "Residences & Film",
+  "date": "September 2026",
+  "title": "Inside Vijayran Palace: Jaipur’s Private-Pool Presidential Sanctuary",
+  "summary": "Step inside the walled private-pool Presidential Suites and sandstone courtyards prized by visiting cinema casts in Kukas.",
+  "url": "https://www.etnownews.com/et-now-luxe/bobby-deol-in-jaipur-for-aashram-season-4-inside-vijayran-palace-where-a-presidential-suite-with-private-pool-and-garden-costs-rs-43000-a-night-article-156253637",
+  "cover": "assets/img/press/et-now-luxe.jpg",
+ },
+ {
+  "pub": "The Times of India",
+  "tag": "Hospitality Spotlight",
+  "date": "February 2025",
+  "title": "Hospitality Industry Gets a Boost with Ashish Chaudhary’s Approach",
+  "summary": "Profiling founder Ashish Chaudhary on uniting classic Rajputana palace proportions with quiet luxury in Rajasthan.",
+  "url": "https://timesofindia.indiatimes.com/life-style/spotlight/hospitality-industry-gets-a-boost-with-ashish-chaudharys-innovative-approach/articleshow/118384135.cms",
+  "cover": "assets/img/press/times-of-india.jpg",
+ },
+ {
+  "pub": "Republic World",
+  "tag": "Heritage & Screens",
+  "date": "February 2025",
+  "title": "Setting New Standards of Luxury Heritage Hospitality in Rajasthan",
+  "summary": "How Vijayran Resorts pairs sandstone architecture and destination weddings with acclaimed backdrops for Matsya Kaand and Mismatched.",
+  "url": "https://www.republicworld.com/initiatives/young-entrepreneur-ashish-chaudhary-sets-new-standards-of-luxury-in-rajasthan",
+  "cover": "assets/img/press/republic-world.jpg",
+ },
+ {
+  "pub": "WeddingSutra",
+  "tag": "Real Weddings",
+  "date": "Featured Story",
+  "title": "Sonia & Akshit — Royal Destination Wedding in Jaipur",
+  "summary": "Sunlit sandstone arches, sangeet fireworks, and traditional ceremonies celebrated at The Vijayran Palace.",
+  "url": "https://weddingsutra.com/real-weddings/featured-weddings/sonia-and-akshit-jaipur/",
+  "cover": "assets/img/press/weddingsutra.jpg",
+ },
+]
+
+PRESS_OUTLETS = [
+ ("ELLE India", "https://elle.in/travel/a-royal-sojourn-inside-the-vijayran-palace-10492968"),
+ ("The Times of India", "https://timesofindia.indiatimes.com/life-style/spotlight/hospitality-industry-gets-a-boost-with-ashish-chaudharys-innovative-approach/articleshow/118384135.cms"),
+ ("ET Now Luxe", "https://www.etnownews.com/et-now-luxe/bobby-deol-in-jaipur-for-aashram-season-4-inside-vijayran-palace-where-a-presidential-suite-with-private-pool-and-garden-costs-rs-43000-a-night-article-156253637"),
+ ("Republic World", "https://www.republicworld.com/initiatives/young-entrepreneur-ashish-chaudhary-sets-new-standards-of-luxury-in-rajasthan"),
+ ("WeddingSutra", "https://weddingsutra.com/real-weddings/featured-weddings/sonia-and-akshit-jaipur/"),
 ]
 

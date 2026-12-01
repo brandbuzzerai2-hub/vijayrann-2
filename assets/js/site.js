@@ -38,11 +38,91 @@
   const vid = $('.hero video'), snd = $('.sound');
   if (vid && snd) snd.addEventListener('click', () => { vid.muted = !vid.muted; snd.classList.toggle('on', !vid.muted); snd.setAttribute('aria-pressed', String(!vid.muted)); });
 
-  /* ---------- lightbox ---------- */
+  /* ---------- lightbox & complete wedding gallery filters / collage ---------- */
+  const galGrid = $('[data-gal-grid]');
+  const collageTiles = $$('[data-collage-tile]');
+  const allCollageBtns = $$('.hw-ctile');
   const lb = $('.lightbox');
-  if (lb) {
+  if (lb && !galGrid) {
     $$('.masonry figure').forEach(f => f.addEventListener('click', () => { const i = $('img', f); $('img', lb).src = i.currentSrc || i.src; $('img', lb).alt = i.alt; lb.classList.add('open'); }));
     lb.addEventListener('click', e => { if (e.target.tagName !== 'IMG') lb.classList.remove('open'); });
+  }
+  const glb = $('#galLb'), gImg = $('#galLbImg'), gTag = $('#galLbTag'), gCap = $('#galLbCap');
+  const gPrev = $('#galLbPrev'), gNext = $('#galLbNext'), gClose = $('#galLbClose');
+  let activePool = [], activeIdx = 0;
+
+  const showLb = idx => {
+    if (!glb || !activePool.length) return;
+    activeIdx = (idx + activePool.length) % activePool.length;
+    const item = activePool[activeIdx];
+    if (gImg) { gImg.src = item.src; gImg.alt = item.cap || ''; }
+    if (gTag) gTag.textContent = item.lbl || '';
+    if (gCap) gCap.textContent = item.cap || '';
+    glb.hidden = false;
+  };
+  const closeLb = () => { if (glb) glb.hidden = true; };
+
+  if (galGrid) {
+    const figs = $$('figure', galGrid);
+    const filterBtns = $$('[data-gal-filter]');
+    const mapFig = f => {
+      const im = $('img', f);
+      return { src: im ? (im.currentSrc || im.src) : '', lbl: f.dataset.lbl || '', cap: f.dataset.cap || im?.alt || '' };
+    };
+    filterBtns.forEach(btn => btn.addEventListener('click', () => {
+      const cat = btn.dataset.galFilter;
+      filterBtns.forEach(b => {
+        const on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      figs.forEach(f => f.classList.toggle('is-hidden', cat !== 'all' && f.dataset.cat !== cat));
+      if (window.ScrollTrigger) ScrollTrigger.refresh();
+    }));
+    figs.forEach(f => {
+      f.addEventListener('click', () => {
+        const vis = figs.filter(x => !x.classList.contains('is-hidden'));
+        activePool = vis.map(mapFig);
+        showLb(Math.max(0, vis.indexOf(f)));
+      });
+      f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f.click(); } });
+    });
+  }
+
+  if (allCollageBtns.length) {
+    const uniquePool = collageTiles.map(t => ({ src: t.dataset.src || '', lbl: t.dataset.lbl || '', cap: t.dataset.cap || '' }));
+    allCollageBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activePool = uniquePool;
+        const idx = uniquePool.findIndex(u => u.src === btn.dataset.src);
+        showLb(Math.max(0, idx));
+      });
+    });
+  }
+
+  const roomTiles = $$('[data-room-tile]');
+  if (roomTiles.length) {
+    const roomPool = roomTiles.map(t => ({ src: t.dataset.src || '', lbl: t.dataset.lbl || '', cap: t.dataset.cap || '' }));
+    roomTiles.forEach((tile, idx) => {
+      tile.addEventListener('click', () => {
+        activePool = roomPool;
+        showLb(idx);
+      });
+      tile.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tile.click(); } });
+    });
+  }
+
+  if (glb) {
+    if (gPrev) gPrev.addEventListener('click', e => { e.stopPropagation(); showLb(activeIdx - 1); });
+    if (gNext) gNext.addEventListener('click', e => { e.stopPropagation(); showLb(activeIdx + 1); });
+    if (gClose) gClose.addEventListener('click', closeLb);
+    glb.addEventListener('click', e => { if (e.target === glb) closeLb(); });
+    document.addEventListener('keydown', e => {
+      if (glb.hidden) return;
+      if (e.key === 'Escape') closeLb();
+      else if (e.key === 'ArrowLeft') showLb(activeIdx - 1);
+      else if (e.key === 'ArrowRight') showLb(activeIdx + 1);
+    });
   }
 
   /* ---------- accordion (works without GSAP too) ---------- */
@@ -362,6 +442,7 @@
     const rail = $('.rail', sec), track = $('.rail-track', sec);
     if (!rail || !track) return;
 
+    $$('img[loading="lazy"]', track).forEach(im => { im.removeAttribute('loading'); im.decoding = 'async'; });
     const origHTML = track.innerHTML;
     const origCount = track.children.length;
     const canLoop = origCount > 1;
@@ -616,7 +697,7 @@
       .fromTo(el, { clipPath: 'inset(24% 6% 24% 6%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.out' })
       .fromTo(img, { scale: 1.24 }, { scale: 1, ease: 'power2.out' }, 0);
   });
-  const scrubManagedSelector = '.story-diptych, .itin .map, #hwStage, .hw-nav-tabs, .hw-stats-strip, .pk > article, .contact-cols > div';
+  const scrubManagedSelector = '#experiences, .story-diptych, .itin .map, #hwStage, .hw-nav-tabs, .hw-stats-strip, .pk > article, .contact-cols > div';
   $$('[data-fade]').filter(el => !el.matches(scrubManagedSelector)).forEach(el => {
     gsap.fromTo(el, { opacity: 0.15, y: 42 }, {
       opacity: 1, y: 0, ease: 'power2.out',
@@ -710,8 +791,19 @@
       if (media) gsap.fromTo(media, { y: 105, scale: 0.94 }, { y: -45, scale: 1, ease: 'none', scrollTrigger: { trigger: '#hwStage', start: 'top bottom', end: 'bottom top', scrub: 0.9 } });
       if (mImg) gsap.fromTo(mImg, { scale: 1.18, yPercent: -13 }, { scale: 1.04, yPercent: 13, ease: 'none', force3D: true, scrollTrigger: { trigger: '#hwStage', start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
       if (info) gsap.fromTo(info, { y: 62 }, { y: -28, ease: 'none', scrollTrigger: { trigger: '#hwStage', start: 'top bottom', end: 'bottom top', scrub: 0.9 } });
-      if (feats.length) scrubRise(feats, { any: true, trigger: $('.hw-features', sec), mod: 3, y: 24, step: 8, scale: 0.97, start: 'top 94%', end: 'top 58%', scrub: 0.7 });
+      if (feats.length) scrubRise(feats, { any: true, trigger: $('.hw-features', sec), mod: 3, y: 18, step: 6, scale: 0.99, oFrom: 0.8, start: 'top 96%', end: 'top 76%', scrub: 0.6 });
       if (stats.length) scrubRise(stats, { any: true, trigger: $('.hw-stats-strip', sec), y: 38, step: 14, scale: 0.96, start: 'top 94%', end: 'top 58%', scrub: 0.75 });
+      const collageBand = $('.hw-collage-band', sec), cRows = $$('.hw-collage-row', sec);
+      if (collageBand) {
+        gsap.fromTo(collageBand, { y: 48, opacity: 0.25 }, { y: 0, opacity: 1, ease: 'power2.out', scrollTrigger: { trigger: collageBand, start: 'top 94%', end: 'top 55%', scrub: 0.75 } });
+      }
+      cRows.forEach((row, ri) => {
+        gsap.fromTo(row,
+          { xPercent: ri === 0 ? 3 : -3 },
+          { xPercent: ri === 0 ? -3 : 3, ease: 'none',
+            scrollTrigger: { trigger: collageBand || row, start: 'top bottom', end: 'bottom top', scrub: 0.7 } }
+        );
+      });
     });
 
     /* 10. Etched Heritage Map Frame (.itin), Compass & Pins scroll-scrubbed depth */
@@ -756,7 +848,22 @@
     });
     $$('.quote .quote-t').forEach(q => gsap.fromTo(q, { y: 36, opacity: 0.25 }, { y: -12, opacity: 1, ease: 'none', scrollTrigger: { trigger: q, start: 'top 94%', end: 'top 42%', scrub: 0.75 } }));
 
-    /* 11. Masonry Gallery Image Cards (.masonry figure): 3-speed column depth + inner window parallax */
+    /* 11. Equal-Size Grid Cards (.coll-grid .ca-item, .room-gal-tile, .masonry figure): staggered glide + inner parallax */
+    $$('.coll-grid .ca-item, .room-gal-tile').forEach((card, i) => {
+      const im = $('img', card);
+      gsap.fromTo(card,
+        { y: 34 + (i % 3) * 14, opacity: 0.78 },
+        { y: 0, opacity: 1, ease: 'power2.out',
+          scrollTrigger: { trigger: card, start: 'top 96%', end: 'top 76%', scrub: 0.6 } }
+      );
+      if (im && card.classList.contains('ca-item')) {
+        gsap.fromTo(im,
+          { scale: 1.12, yPercent: -6 },
+          { scale: 1.02, yPercent: 6, ease: 'none', force3D: true,
+            scrollTrigger: { trigger: card, start: 'top bottom', end: 'bottom top', scrub: 0.65 } }
+        );
+      }
+    });
     $$('.masonry figure').forEach((fig, i) => {
       const im = $('img', fig), colSpeed = (i % 3);
       gsap.fromTo(fig,
@@ -772,8 +879,8 @@
     });
 
     /* 12. Package cards, Contact cards, Accordions, Venue tables, Forms, Prose & Map */
-    scrubRise($$('.sd-pillar'), { any: true, y: 32, step: 14, scale: 0.95, start: 'top 94%', end: 'top 58%', scrub: 0.75 });
-    scrubRise($$('.dcs-dot'), { any: true, y: 20, step: 8, scale: 0.95, start: 'top 95%', end: 'top 65%', scrub: 0.7 });
+    scrubRise($$('.sd-pillar'), { any: true, y: 32, step: 14, scale: 0.95, oFrom: 0.75, start: 'top 96%', end: 'top 76%', scrub: 0.65 });
+    scrubRise($$('.dcs-dot'), { any: true, y: 16, step: 6, scale: 0.97, oFrom: 0.8, start: 'top 96%', end: 'top 80%', scrub: 0.6 });
     scrubRise($$('.pk > article'), { any: true, mod: 2, y: 60, step: 28, scale: 0.94, start: 'top 94%', end: 'top 45%', scrub: 0.8 });
     scrubRise($$('.contact-cols > div'), { any: true, mod: 3, y: 50, step: 22, scale: 0.95, start: 'top 94%', end: 'top 48%', scrub: 0.8 });
     scrubRise($$('.acc-i'), { y: 24, step: 8, scale: 0.99, start: 'top 95%', end: 'top 65%', scrub: 0.65 });
@@ -1388,17 +1495,11 @@
     });
 
     cards.forEach(card => {
-      const frame = $('.sc-frame', card), im = $('.sc-img', card), body = $('.sc-card-body', card);
-      gsap.fromTo(card, { y: 54, opacity: 0.28 }, {
+      const im = $('.sc-img', card), body = $('.sc-card-body', card);
+      gsap.fromTo(card, { y: 42, opacity: 0.78 }, {
         y: 0, opacity: 1, ease: 'none',
-        scrollTrigger: { trigger: card, start: 'top 94%', end: 'top 48%', scrub: 0.7 }
+        scrollTrigger: { trigger: card, start: 'top 96%', end: 'top 76%', scrub: 0.65 }
       });
-      if (frame) {
-        gsap.fromTo(frame, { clipPath: 'inset(10% 0% 0% 0%)' }, {
-          clipPath: 'inset(0% 0% 0% 0%)', ease: 'none',
-          scrollTrigger: { trigger: card, start: 'top 92%', end: 'top 45%', scrub: 0.7 }
-        });
-      }
       if (im) {
         gsap.fromTo(im,
           { yPercent: -11 },
@@ -1407,9 +1508,9 @@
         );
       }
       if (body) {
-        gsap.fromTo(body, { y: 24, opacity: 0.3 }, {
+        gsap.fromTo(body, { y: 20, opacity: 0.8 }, {
           y: 0, opacity: 1, ease: 'none',
-          scrollTrigger: { trigger: card, start: 'top 92%', end: 'top 56%', scrub: 0.65 }
+          scrollTrigger: { trigger: card, start: 'top 95%', end: 'top 74%', scrub: 0.6 }
         });
       }
     });

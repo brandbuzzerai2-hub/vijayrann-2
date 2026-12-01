@@ -148,7 +148,13 @@ def footer():
  </div>
  <div class="f-bot"><span>© <span data-year>2026</span> Royal Quest Resorts. All rights reserved.</span><span>The Vijayran Palace · Kukas, Jaipur</span></div>
 </footer>
-<div class="lightbox" aria-hidden="true"><button aria-label="Close">×</button><img alt=""></div>"""
+<div class="lightbox" aria-hidden="true"><button aria-label="Close">&times;</button><img alt=""></div>
+<div class="gal-lb" id="galLb" hidden role="dialog" aria-modal="true" aria-label="Gallery viewer">
+ <button type="button" class="gal-lb-close" id="galLbClose" aria-label="Close gallery viewer">&times;</button>
+ <button type="button" class="gal-lb-nav is-prev" id="galLbPrev" aria-label="Previous photo">&#8249;</button>
+ <figure class="gal-lb-fig"><img id="galLbImg" src="" alt=""><figcaption><span class="lbl" id="galLbTag"></span><p id="galLbCap"></p></figcaption></figure>
+ <button type="button" class="gal-lb-nav is-next" id="galLbNext" aria-label="Next photo">&#8250;</button>
+</div>"""
 
 def page(path, title, desc, body, light=False, schema=None):
     P.R = "../" * path.count("/")
@@ -166,7 +172,7 @@ def page(path, title, desc, body, light=False, schema=None):
 <meta property="og:type" content="website"><meta property="og:site_name" content="The Vijayran Palace"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">
 <link rel="icon" href="{P.R}assets/img/crest.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..500;1,6..72,200..500&family=Hanken+Grotesk:wght@300;400;500&family=Great+Vibes&family=Italianno&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Italianno&display=swap">
 {(f'<link rel="preconnect" href="https://use.typekit.net" crossorigin><link rel="stylesheet" href="https://use.typekit.net/{ADOBE_FONTS_KIT}.css">' if ADOBE_FONTS_KIT else "")}
 <link rel="stylesheet" href="{P.R}assets/css/site.css">
 {ld}
@@ -273,23 +279,40 @@ def collection(title, text, cta, items, bg="", extra_attrs="", kicker="SANCTUARY
     k_html = f'<p class="lbl">{kicker}</p>' if kicker else ""
     if split:
         cta_html = f'<div class="coll-cta">{cta}</div>' if cta else ""
-        return (f'<section class="coll coll-split" data-rail{bg}{extra_attrs}>'
-                f'<div class="coll-head"><div class="tx">{ORN_L}{k_html}<h2 class="t-l coll-title" data-split>{title}</h2>'
-                f'<p class="p" data-split="text">{text}</p>{cta_html}</div></div>'
-                f'<div class="coll-stage"><div class="rail"><div class="rail-track">{rail_items(items, eager=True)}</div></div>'
-                f'<div class="rail-ui"><div class="rail-bar"><i></i></div></div></div></section>')
+        return (f'<section class="coll coll-grid-sec"{bg}{extra_attrs}><div class="coll-inner">'
+                f'<div class="coll-head"><div class="tx">{ORN_L}{k_html}<h2 class="t-l coll-title" data-split>{title}</h2></div>'
+                f'<div class="coll-head-r"><p class="p" data-split="text">{text}</p>{cta_html}</div></div>'
+                f'<div class="coll-grid">{rail_items(items, eager=True)}</div></div></section>')
     return (f'<section class="coll" data-rail{bg}{extra_attrs}><div class="coll-head"><div class="tx">{ORN_L}{k_html}<h2 class="coll-title" data-split>{title}</h2><p class="p" data-split="text">{text}</p></div>{cta}</div>'
             f'<div class="rail"><div class="rail-track">{rail_items(items, eager=True)}</div></div>{rail_ui()}</section>')
 
 def experiences(title, text, items):
     return (f'<section class="exp" data-rail><div class="exp-head"><h2 class="h-m" data-split>{title}</h2><p class="p-s" data-split="text">{text}</p></div>'
-            f'<div class="rail"><div class="rail-track">{rail_items(items, link=False)}</div></div>{rail_ui()}</section>')
+            f'<div class="rail"><div class="rail-track">{rail_items(items, link=False, eager=True)}</div></div>{rail_ui()}</section>')
 
 def gallery(paths, alts=None, title="Gallery"):
     alts = alts or ["The Vijayran Palace"] * len(paths)
     items = [{"img": p, "title": a} for p, a in zip(paths, alts)]
-    tr = "".join(f'<div class="ca-item"><div class="im">{img(i["img"], i["title"])}</div></div>' for i in items)
+    tr = "".join(f'<div class="ca-item"><div class="im">{img(i["img"], i["title"], eager=True)}</div></div>' for i in items)
     return f'<section class="gal" data-rail><h2 class="h-s" data-split>{title}</h2><div class="rail"><div class="rail-track">{tr}</div></div>{rail_ui(dots=True)}</section>'
+
+def room_gallery(r):
+    seen, photos = set(), []
+    for p in ([r["card"], r["hero"], r["panel"]] + r["gallery"]):
+        if p and p not in seen:
+            seen.add(p)
+            photos.append(p)
+    figs = "".join(
+        f'<figure class="room-gal-tile" data-room-tile data-lbl="{e(r["name"])}" data-cap="{e(r["name"])} — View {i+1}" '
+        f'data-src="{P.R}media/wp-content/uploads/{p}" tabindex="0" role="button">'
+        f'{img(p, f"{r["name"]} — View {i+1}", eager=True)}'
+        f'</figure>'
+        for i, p in enumerate(photos)
+    )
+    return (f'<section class="room-gal" id="residence-gallery">'
+            f'<div class="room-gal-head">{ORN_L}<p class="lbl">{e(r["count"])}</p>'
+            f'<h2 class="h-m" data-split>Inside the <span class="soft">{e(r["name"])}</span></h2></div>'
+            f'<div class="room-gal-grid">{figs}</div></section>')
 
 def story(title_html, text, cta, images, head="t-l"):
     first_img = images[0].split("/")[-1] if images else ""
@@ -335,7 +358,7 @@ def story(title_html, text, cta, images, head="t-l"):
     for i, c in enumerate(cards):
         card_html = (
             f'<article class="sc-card">'
-            f'<div class="sc-frame">{img(c["img"], c["title"], eager=(i < 2), cls="sc-img")}</div>'
+            f'<div class="sc-frame">{img(c["img"], c["title"], eager=(i < 4), cls="sc-img")}</div>'
             f'<div class="sc-card-body">'
             f'<p class="sc-card-lbl">{c["theme"]}</p>'
             f'<h3 class="sc-card-title">{c["title"]}</h3>'
@@ -750,6 +773,57 @@ def guest_voices():
         f'</div></section>'
     )
 
+def in_the_media():
+    def render_cards(dup=False):
+        out = ""
+        for item in PRESS:
+            tab_attr = ' tabindex="-1"' if dup else ""
+            out += (
+                f'<article class="press-card">'
+                f'<a class="press-cover" href="{e(item["url"])}" target="_blank" rel="noopener noreferrer"{tab_attr}>'
+                f'<img src="{P.R}{e(item["cover"])}" alt="{e(item["pub"])} — {e(item["title"])}" decoding="async">'
+                f'</a>'
+                f'<div class="press-meta">'
+                f'<span class="press-pub">{e(item["pub"])}</span>'
+                f'<span class="press-date">{e(item["date"])}</span>'
+                f'</div>'
+                f'<h3 class="press-headline"><a href="{e(item["url"])}" target="_blank" rel="noopener noreferrer"{tab_attr}>{e(item["title"])}</a></h3>'
+                f'<p class="press-sum">{e(item["summary"])}</p>'
+                f'<a class="press-link" href="{e(item["url"])}" target="_blank" rel="noopener noreferrer"{tab_attr}>Read Feature {ARR_R}</a>'
+                f'</article>'
+            )
+        return out
+
+    outlets = "".join(
+        f'<a class="press-outlet" href="{e(href)}" target="_blank" rel="noopener noreferrer">{e(name)}</a>'
+        for name, href in PRESS_OUTLETS
+    )
+    return (
+        f'<section class="press-sec" id="press">'
+        f'<div class="press-inner">'
+        f'<div class="press-head" data-fade>'
+        f'<div class="press-head-l">'
+        f'{ORN_L}'
+        f'<p class="lbl">In the Media</p>'
+        f'<h2 class="t-m" data-split>Press &amp; <span class="soft">Editorial Features</span></h2>'
+        f'</div>'
+        f'<p class="p press-lead">Dispatches from lifestyle magazines, wedding chronicles, and national news profiling life inside The Vijayran Palace.</p>'
+        f'</div>'
+        f'</div>'
+        f'<div class="press-stage" aria-label="Press and Editorial Articles">'
+        f'<div class="press-track">'
+        f'<div class="press-half">{render_cards(False)}</div>'
+        f'<div class="press-half" aria-hidden="true">{render_cards(True)}</div>'
+        f'</div>'
+        f'</div>'
+        f'<div class="press-inner">'
+        f'<div class="press-strip" aria-label="Featured Publications">'
+        f'<span class="press-strip-lbl">Featured In</span>'
+        f'<div class="press-outlets">{outlets}</div>'
+        f'</div>'
+        f'</div></section>'
+    )
+
 def feature(image, label, title, text, cta=None, rev=False, short=False):
     c = cta and btn(cta[0], cta[1], "line lt") or ""
     cls = "feat" + (" rev" if rev else "") + (" short" if short else "")
@@ -788,7 +862,7 @@ def wedding_home():
             "name": "Vijayran Mahal Bagh",
             "tag": "1,000–1,500 Guests",
             "setting": "Grand Front Lawn · Open Sky",
-            "img": "2021/06/g10.jpg",
+            "img": "wedding-drive/mahalbagh-ceremony-night.jpg",
             "desc": "The grand palace front lawn framed by the ancient Aravalli peaks. Designed for majestic royal baraat processions, colossal mandaps, and imperial banquets under the starlit sky.",
             "highlights": ["Capacity for up to 1,500 royal guests", "Regal elephant & horse procession entryway", "Starlit amphitheatre & banquet layout"]
         },
@@ -797,7 +871,7 @@ def wedding_home():
             "name": "Rang Mahal",
             "tag": "400–500 Guests",
             "setting": "Heritage Amphitheatre & Lawns",
-            "img": "2021/06/g5.jpg",
+            "img": "wedding-drive/sangeet-court-twilight.jpg",
             "desc": "Featuring an illuminated heritage jharokha stage and manicured royal gardens under the starlit sky. Ideal for sangeet spectacles, musical nights, and grand varmala ceremonies.",
             "highlights": ["Inbuilt architectural stone stage", "Acoustically tuned garden setting", "Dedicated cocktail pavilions & gazebos"]
         },
@@ -806,7 +880,7 @@ def wedding_home():
             "name": "Raj Mahal Grand Banquet",
             "tag": "250–300 Guests",
             "setting": "Palatial Tapestry Hall",
-            "img": "2021/06/g2.jpg",
+            "img": "wedding-drive/rajmahal-chandelier-dome.jpg",
             "desc": "An opulent indoor banquet hall embellished with authentic Rajasthani tapestries, crystal chandeliers, hand-carved stone arches, and climate-controlled comfort.",
             "highlights": ["Artisanal gold-leafing & authentic mirrors", "Complete climate-controlled luxury", "Seamless foyer for royal receptions"]
         },
@@ -815,7 +889,7 @@ def wedding_home():
             "name": "Char Bagh & Poolside",
             "tag": "100–250 Guests",
             "setting": "Mughal Fountain Courts & Ambar Taal",
-            "img": "2021/05/cou-02.jpg",
+            "img": "wedding-drive/haldi-peacock-portal.jpg",
             "desc": "Char Bagh's geometric fountain courtyards and the turquoise Ambar Taal pool deck. The ultimate intimate backdrop for vibrant Mehendi festivities and sun-drenched Haldi mornings.",
             "highlights": ["Four-quadrant Mughal fountain symmetry", "Turquoise reflection poolside setting", "Authentic Rajasthani shamiana setups"]
         }
@@ -892,6 +966,32 @@ def wedding_home():
         </div>
       </div>
     </div>
+  </div>
+  <div class="hw-collage-band" aria-label="Wedding celebrations visual collage">
+    <div class="hw-collage-hdr">
+      <p class="lbl">Moments captured at the palace</p>
+      <p class="hw-collage-sub">Royal mandaps, sunlit Haldi mornings, moonlit Sangeet nights &amp; intimate courtyard portraits</p>
+    </div>
+    {"".join(
+        f'<div class="hw-collage-row" data-collage-row="{ri}">'
+        f'<div class="hw-collage-track {"is-fwd" if ri == 0 else "is-rev"}">'
+        + "".join(
+            '<div class="hw-collage-half"' + (' aria-hidden="true"' if dup else '') + '>'
+            + "".join(
+                f'<button type="button" class="hw-ctile" '
+                f'{"data-collage-tile " if not dup else ""}data-lbl="{e(lbl)}" data-cap="{e(cap)}" '
+                f'data-src="{P.R}media/wp-content/uploads/{p}" aria-label="{e(cap)}">'
+                f'<img src="{P.R}media/wp-content/uploads/{p}" alt="{e(cap)}" decoding="async">'
+                f'<span class="hw-ctile-cap"><span class="hw-ctile-tag">{e(lbl)}</span><span class="hw-ctile-tx">{e(cap)}</span></span>'
+                f'</button>'
+                for ti, (_, lbl, p, cap) in enumerate(chunk)
+            )
+            + '</div>'
+            for dup in (False, True)
+        )
+        + '</div></div>'
+        for ri, chunk in enumerate((WEDDING_GALLERY[:12], WEDDING_GALLERY[12:24]))
+    )}
   </div>
 </section>"""
 
@@ -1219,7 +1319,8 @@ def build():
       + itinerary('Discover the <span class="soft">royal heritage</span> of Jaipur from our doorstep.',
                   "Amber Fort is about 12 km away and the walled Pink City around 19 km. Hawa Mahal, City Palace, Jal Mahal and the cenotaphs of Gaitore are all within easy reach, with fairytale palaces, colourful temples and splendid havelis to explore before returning to the calm of the palace.",
                   btn("Explore", u("top-holiday-resort-in-jaipur-for-family"), "line"))
-      + guest_voices())
+      + guest_voices()
+      + in_the_media())
     page("index.html", "The Vijayran Palace | 5 Star Luxury Heritage Resort in Jaipur",
          "The Vijayran Palace by Royal Quest Resorts: a royal heritage resort in Jaipur, Rajasthan, with private pool villas, haveli suites and destination weddings.", body, schema=HOTEL_LD)
 
@@ -1248,13 +1349,13 @@ def build():
                   f'{r["count"]}. Every stay includes round-the-clock service and access to the palace pool, gardens, dining and activities.',
                   [{"img": r["gallery"][0], "name": r["name"], "tag": r["count"], "text": r["body"][0], "facts": r["facts"],
                     "acts": [("Book now", BOOK, "gold"), ("Call " + PHONE_ROOMS, f"tel:{TEL_ROOMS}", "line")]}])
+          + room_gallery(r)
           + experiences("Experiences", "Every stay at The Vijayran Palace is an invitation to explore Rajasthan's culture, its hills and its wildlife, or simply to slow down.",
                         [{"img": p, "title": t, "text": d} for t, p, d in EXPERIENCES])
           + feature("2021/05/rajfolk.jpg", "Every evening", "Rajasthani folk music under the stars",
                     "The land of the Ravanahatha, Kalbeliya and Ghoomar. The palace comes alive with an evening of dance, music and festivity, filled with traditional Rajasthani folk songs.", rev=True, short=True)
           + info("Palace Information", "Everything you need to prepare for your stay, from directions to what to pack and the best time to visit.", INFO, btn("Read all FAQs", u("faq"), "line"))
           + quote(0)
-          + gallery(r["gallery"] + [r["card"]], [r["name"]] * (len(r["gallery"]) + 1))
           + collection("Our Stays", "Discover the other villas, suites and rooms of The Vijayran Palace.", btn("All stays", u("accommodation"), "line"), room_items(others), split=True))
         page(f'{r["slug"]}/index.html', r["seo"], r["desc"], body,
              schema={"@context":"https://schema.org","@type":"HotelRoom","name":r["name"],"description":r["desc"],"containedInPlace":{"@type":"Resort","name":"The Vijayran Palace"}})
@@ -1285,16 +1386,16 @@ def build():
          "Explore how The Vijayran Palace in Kukas takes architectural inspiration from Amber Fort, Jal Mahal, Hawa Mahal, City Palace, Gaitore and Nahargarh—plus distances and a full property tour.", stroll_body, light=True)
 
     # WEDDINGS
-    venue_items = [{"img": "2021/06/g10.jpg", "name": "Vijayran Mahal Bagh", "tag": "1,000–1,500 guests", "text": "The grand front lawn, for the largest celebrations under the open sky."},
-                   {"img": "2021/06/g4.jpg", "name": "Rang Mahal", "tag": "400–500 guests", "text": "An inbuilt stage with a heritage backdrop and gardens."},
-                   {"img": "2021/06/g2.jpg", "name": "Raj Mahal", "tag": "250–300 guests", "text": "Our grand banquet, styled with royal tapestry and artistic décor."},
-                   {"img": "2021/06/g6.jpg", "name": "Courtyards & Pool", "tag": "100–250 guests", "text": "Char Bagh's fountain square, the Trantal pool area, the Royal Courtyard and Haveli Chowk: intimate settings for Mehendi, Haldi and musical nights."}]
+    venue_items = [{"img": "wedding-drive/mahalbagh-ceremony-night.jpg", "name": "Vijayran Mahal Bagh", "tag": "1,000–1,500 guests", "text": "The grand front lawn, for the largest celebrations under the open sky."},
+                   {"img": "wedding-drive/sangeet-truss-stage.jpg", "name": "Rang Mahal", "tag": "400–500 guests", "text": "An inbuilt stage with a heritage backdrop and gardens."},
+                   {"img": "wedding-drive/rajmahal-chandelier-dome.jpg", "name": "Raj Mahal", "tag": "250–300 guests", "text": "Our grand banquet, styled with royal tapestry and artistic décor."},
+                   {"img": "wedding-drive/haldi-peacock-portal.jpg", "name": "Courtyards & Pool", "tag": "100–250 guests", "text": "Char Bagh's fountain square, the Trantal pool area, the Royal Courtyard and Haveli Chowk: intimate settings for Mehendi, Haldi and musical nights."}]
     for v in venue_items: v["acts"] = [("Enquire", "#enquire", "gold")]
-    wex = [("Pre-wedding shoots","elementor/thumbs/pre-wedding11-q6cb7ilbpp8p9piwagxl8l7o5ryvifoxuqst6hlcm8.jpg","Architecture, lush greenery, jharokas, the rugged hills and poolside sunsets: every frame is a royal portrait."),
-           ("Mehendi & Haldi","elementor/thumbs/mehendi-1-q6au76p8igvq9thbll0z25e37xvw8fr4tdwpmv3d40.jpg","A Haldi ceremony in our lush gardens, or a Mehendi in the royal aangan-style courtyard."),
-           ("Musical nights","elementor/thumbs/music-night-3-5-pdw9x97p4kl3g5bpogvhsc1t4iodb15iau6llwihb4.jpg","A scintillating musical night with a band or DJ right beside the pool."),
-           ("Exclusive cultural show","elementor/thumbs/cal-show-1-q6atsqwhj345xggcwuca9ak6pv1wztfkhx578ui2ow.jpg","On-demand folk songs, folk dances and the much-loved Ghoomar, exclusively for your guests."),
-           ("Wedding feasts","elementor/thumbs/dine2-2-pduqgkhrhz9t3tmgxe1d86wdys3ahag145ne1x0qow.jpg","Our chefs craft menus with you, from Awadhi and Hyderabadi delicacies to contemporary cuisine.")]
+    wex = [("Pre-wedding shoots","wedding-drive/prewed-shadow-gallery.jpg","Architecture, lush greenery, jharokas, the rugged hills and poolside sunsets: every frame is a royal portrait."),
+           ("Mehendi & Haldi","wedding-drive/haldi-floral-arch.jpg","A Haldi ceremony in our lush gardens, or a Mehendi in the royal aangan-style courtyard."),
+           ("Musical nights","wedding-drive/sangeet-chandelier-gate.jpg","A scintillating musical night with a band or DJ right beside the pool."),
+           ("Exclusive cultural show","wedding-drive/sangeet-fairylight-tunnel.jpg","On-demand folk songs, folk dances and the much-loved Ghoomar, exclusively for your guests."),
+           ("Wedding feasts","wedding-drive/sangeet-buffet-glow.jpg","Our chefs craft menus with you, from Awadhi and Hyderabadi delicacies to contemporary cuisine.")]
     vt = "".join(f'<tr><td>{n}</td><td class="n">{c} guests</td><td>{d}</td></tr>' for n, c, d in VENUES)
     form = f"""<section class="split" id="enquire"><div><h2 class="h-m" data-split>Plan your celebration</h2><p class="p-l" data-split="text">Tell us about your event and our weddings team will be in touch.</p>
 <p class="p-l" style="margin-top:2rem;color:var(--brown)">Weddings &amp; events<br><a class="ul" href="tel:{TEL_EVENTS}">{PHONE_EVENTS}</a><br><a class="ul" href="mailto:{EMAIL_SALES}">{EMAIL_SALES}</a></p></div>
@@ -1305,16 +1406,19 @@ def build():
 <label>Phone*<input type="tel" name="phone" required autocomplete="tel"></label><label>Rooms required<input type="number" name="rooms" min="0"></label>
 <label class="full">Message<textarea name="message"></textarea></label><div class="full"><button class="btn btn-dark" type="submit">{roll('Send enquiry')}</button></div></form>
 <p class="form-ok">Thank you. Our weddings team will contact you shortly.</p></div></section>"""
-    body = (hero("2021/06/g5.jpg", "Weddings like the kings and queens of yesteryear", "Destination weddings")
+    w_rail_paths = [p for _, _, p, _ in WEDDING_GALLERY[:14]]
+    w_rail_alts = [c for _, _, _, c in WEDDING_GALLERY[:14]]
+    body = (hero("wedding-drive/sangeet-court-twilight.jpg", "Weddings like the kings and queens of yesteryear", "Destination weddings")
       + intro('More amazing than its <span class="soft">photographs</span> can describe.',
               "<p>Medieval interiors for a palatial royal wedding, and sprawling manicured gardens for starlit outdoor ceremonies. Whether it is a contemporary celebration, a traditional Hindu wedding, a Christian ceremony or a nikah, you can trust The Vijayran Palace to weave its magic.</p>"
               "<p>Across seven distinct indoor and outdoor venues accommodating from 100 to 1,500 guests, our creative planners, master chefs and palace concierges choreograph every ritual from the welcoming baraat to the final farewell.</p>", kicker="ROYAL CELEBRATIONS &middot; SEVEN PALATIAL VENUES")
-      + feature("2021/06/g10.jpg", "Themes & décor", "Awe-inspiring themes, curated by our creative team",
+      + feature("wedding-drive/courtyard-red-carpet.jpg", "Themes & décor", "Awe-inspiring themes, curated by our creative team",
                 "Royal tapestry, artistic décor and an exotic ambience. Rustic, authentic feasts, exotic backdrops for pre- and post-wedding shoots, themed décor and a lovely musical night: you ask, and The Vijayran Palace provides.", ("Send an enquiry", "#enquire"))
       + stack("Venues", "Seven venues across the palace, from intimate courtyards for 100 guests to the grand Vijayran Mahal Bagh for up to 1,500.", venue_items)
       + experiences("Celebrations", "From the first Haldi to the last dance, every ritual has its setting at The Vijayran Palace.", [{"img": p, "title": t, "text": d} for t, p, d in wex])
       + f'<section class="split"><div><h2 class="h-m" data-split>Venues &amp; capacity</h2></div><table class="venues"><thead><tr><th>Venue</th><th>Capacity</th><th>Setting</th></tr></thead><tbody>{vt}</tbody></table></section>'
-      + quote(2) + form + gallery(GALLERY[1:], GALLERY_ALT[1:]))
+      + quote(2) + form + gallery(w_rail_paths, w_rail_alts, title="Wedding celebrations")
+      + f'<div class="gal-more-cta">{btn("View Complete Wedding Gallery", u("heritage-wedding-resort-jaipur-rajasthan") + "#wedding-gallery", "dark")}</div>')
     page("best-destination-wedding-venues-in-jaipur/index.html", "Destination Wedding Venues in Jaipur | Palace Weddings at The Vijayran Palace",
          "A palace destination wedding venue in Jaipur for 100 to 1,500 guests, with themed décor, pre-wedding shoots, Mehendi, Haldi, musical nights and cultural shows.", body)
 
@@ -1416,10 +1520,26 @@ def build():
          "Read verified guest reviews and wedding testimonials for The Vijayran Palace by Royal Quest Resorts in Kukas, Jaipur.", rev_body, light=True)
 
     # GALLERY
-    figs = "".join(f'<figure data-reveal>{img(p, a)}</figure>' for p, a in zip(GALLERY, GALLERY_ALT))
-    body = hero("2021/06/g7-scaled.jpg", "Gallery", "The palace in pictures") + f'<section class="masonry">{figs}</section>'
-    page("heritage-wedding-resort-jaipur-rajasthan/index.html", "Gallery | The Vijayran Palace, Heritage & Wedding Resort in Jaipur",
-         "Photos of The Vijayran Palace, a luxury heritage and wedding resort in Jaipur, Rajasthan.", body)
+    all_gal = list(WEDDING_GALLERY) + [("palace", "Palace Architecture", p, a) for p, a in zip(GALLERY, GALLERY_ALT)]
+    gal_cats = [("all", "All Celebrations"), ("mandap", "Mandap & Decor"), ("haldi", "Haldi & Mehendi"), ("sangeet", "Sangeet Nights"), ("prewed", "Pre-Wedding"), ("palace", "Palace Architecture")]
+    filters = "".join(f'<button type="button" class="gal-filter{" is-active" if s == "all" else ""}" data-gal-filter="{s}" aria-pressed="{"true" if s == "all" else "false"}">{lbl}</button>' for s, lbl in gal_cats)
+    figs = "".join(
+        f'<figure data-reveal data-cat="{cat}" data-lbl="{e(lbl)}" data-cap="{e(cap)}" tabindex="0" role="button">'
+        f'{img(p, cap)}'
+        f'<figcaption class="gal-cap"><span class="gal-cap-tag">{e(lbl)}</span><span class="gal-cap-tx">{e(cap)}</span></figcaption>'
+        f'</figure>'
+        for cat, lbl, p, cap in all_gal
+    )
+    gal_section = (
+        f'<section class="gal-suite" id="wedding-gallery">'
+        f'<div class="gal-head">{ORN}<p class="lbl">Curated Visual Archive</p><h2 class="h-m" data-split>Royal weddings &amp; palace celebrations</h2>'
+        f'<div class="gal-filters" role="group" aria-label="Filter gallery by event">{filters}</div></div>'
+        f'<div class="masonry" data-gal-grid>{figs}</div>'
+        f'</section>'
+    )
+    body = hero("wedding-drive/mahalbagh-ceremony-night.jpg", "Wedding &amp; Palace Gallery", "The palace in celebrations") + gal_section
+    page("heritage-wedding-resort-jaipur-rajasthan/index.html", "Wedding & Palace Gallery | The Vijayran Palace, Jaipur",
+         "Explore real wedding mandaps, Haldi, Sangeet nights, pre-wedding shoots and heritage architecture at The Vijayran Palace in Kukas, Jaipur.", body)
 
     # CONTACT
     body = (ph("Contact", 'We await you with <span class="soft">open arms.</span>')
