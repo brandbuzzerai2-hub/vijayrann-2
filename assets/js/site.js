@@ -759,7 +759,7 @@
     scrubRise($$('main .btn'), { y: 26, step: 10, scale: 0.97, start: 'top 96%', end: 'top 68%', scrub: 0.65 });
 
     /* 7. Accurate count-up for heritage figures & distances (preserves decimals & commas) */
-    $$('.sdp-num, .hw-stat-n, .ims-num, .f-badge > span').forEach(el => {
+    $$('.sdp-num, .hw-stat-n, .ims-num').forEach(el => {
       const node = [...el.childNodes].find(n => n.nodeType === 3 && /\d/.test(n.textContent)); if (!node) return;
       const m = node.textContent.match(/^(\D*)([\d,]+(?:\.\d+)?)(.*)$/s); if (!m) return;
       const end = parseFloat(m[2].replace(/,/g, '')), comma = m[2].includes(','), dec = (m[2].split('.')[1] || '').length, o = { v: 0 };
@@ -900,6 +900,31 @@
       if (word) tl.from(word, { opacity: 0, x: -28, duration: 0.9 }, '-=.7');
       tl.from($$('.f-badges > *', f), { opacity: 0, y: 20, duration: 0.8, stagger: .1 }, '-=.6')
         .from($$('.f-grid > div', f), { opacity: 0, y: 36, duration: 1, stagger: .14 }, '-=.5');
+    });
+
+    /* Footer Rating Rotator: seamlessly alternates Tripadvisor <-> Google Reviews */
+    $$('[data-rating-rotator]').forEach(rot => {
+      const items = $$('[data-rating-item]', rot), dots = $$('[data-rating-dot]', rot);
+      if (items.length < 2) return;
+      let idx = 0, paused = false, timer = null;
+      const show = next => {
+        items[idx].classList.remove('is-active');
+        if (dots[idx]) dots[idx].classList.remove('is-active');
+        idx = (next + items.length) % items.length;
+        items[idx].classList.add('is-active');
+        if (dots[idx]) dots[idx].classList.add('is-active');
+      };
+      const tick = () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          if (!paused) show(idx + 1);
+          tick();
+        }, 3600);
+      };
+      dots.forEach((d, i) => d.addEventListener('click', () => { show(i); tick(); }));
+      rot.addEventListener('mouseenter', () => { paused = true; });
+      rot.addEventListener('mouseleave', () => { paused = false; });
+      if (!reduce) tick();
     });
 
     /* 15. Subtle magnetic pull on buttons (desktop pointer) */

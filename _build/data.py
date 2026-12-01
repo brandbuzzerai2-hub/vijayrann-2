@@ -73,17 +73,17 @@ ROOMS = [
 ]
 
 EXPERIENCES = [
- ("Morning Yoga", "2021/05/In-Yoga-1.jpg", "Guided morning yoga in our outdoor spaces, with birdsong and the pleasant Aravalli air waiting to embrace you."),
- ("Rang Mahal Spa & Wellness", "2021/05/tr-01.jpg", "Rejuvenating sixty-minute holistic and contemporary spa therapies in tranquil heritage suites—featured as a complimentary courtesy in our signature stay packages."),
- ("Rajasthani Folk Evenings", "2021/05/rajfolk.jpg", "An evening of music, dance and festivity: the Ravanahatha, Kalbeliya and Ghoomar, performed under the stars."),
+ ("Morning Yoga", "activities/morning-yoga.jpg", "Guided morning yoga in our outdoor spaces, with birdsong and the pleasant Aravalli air waiting to embrace you."),
+ ("Rang Mahal Spa & Wellness", "activities/rang-mahal-spa.jpg", "Rejuvenating sixty-minute holistic and contemporary spa therapies in tranquil heritage suites—featured as a complimentary courtesy in our signature stay packages."),
+ ("Rajasthani Folk Evenings", "activities/folk-kalbelia.jpg", "An evening of music, dance and festivity: the Ravanahatha, Kalbeliya and Ghoomar, performed under the stars."),
  ("Ambar Taal Pool", "2021/06/ambertallpool-img.jpg", "An early-morning swim or a late evening by our infinity-edge pool. Water volleyball for the family and splashing fun for the children."),
- ("Elephant Ride & Lunch", "2021/05/Lunch-with-elephant.jpg", "A short drive into the scenic hills of Amer: feed the elephants, ride through the hills, spot birds and enjoy local delicacies."),
+ ("Elephant Ride & Lunch", "activities/elephant-amber.jpg", "A short drive into the scenic hills of Amer: feed the elephants, ride through the hills, spot birds and enjoy local delicacies."),
  ("Horse Riding", "2021/06/horse-img.jpg", "Well-trained, friendly Marwari horses for a safe and thrilling ride, from pony rides for children to carriage rides for couples."),
- ("Camel Ride", "2021/05/camel-ride.jpg", "Experience the authenticity of Rajasthan on a camel ride through the Aravalli hills."),
- ("Open Jeep Safari", "2021/05/jeep-safari.jpg", "Off-road jeeps take you out to encounter the wild animals and birds of Rajasthan."),
+ ("Camel Ride", "activities/camel-caravan.jpg", "Experience the authenticity of Rajasthan on a camel ride through the Aravalli hills."),
+ ("Open Jeep Safari", "activities/jeep-safari.jpg", "Off-road jeeps take you out to encounter the wild animals and birds of Rajasthan."),
  ("Heritage & Village Walks", "2021/05/jaipur.jpg", "Walk to nature and village life near Amber Fort and Nahargarh, and discover the traditions of rural Rajasthan."),
- ("Countryside Cycling", "2021/05/view.jpg", "Pedal along quiet Kukas foothill trails, wild khejri groves and scenic mountain lanes in the crisp morning or golden-hour breeze."),
- ("Bird Watching", "2021/05/bird.jpg", "More than 150 varieties of birds in their natural habitat: a quiet joy for every nature lover."),
+ ("Countryside Cycling", "activities/countryside-cycling.jpg", "Pedal along quiet Kukas foothill trails, wild khejri groves and scenic mountain lanes in the crisp morning or golden-hour breeze."),
+ ("Bird Watching", "activities/bird-watching.jpg", "More than 150 varieties of birds in their natural habitat: a quiet joy for every nature lover."),
 ]
 
 ATTRACTIONS = [
@@ -217,10 +217,10 @@ PRESS = [
 ]
 
 PRESS_OUTLETS = [
- ("ELLE India", "https://elle.in/travel/a-royal-sojourn-inside-the-vijayran-palace-10492968"),
- ("The Times of India", "https://timesofindia.indiatimes.com/life-style/spotlight/hospitality-industry-gets-a-boost-with-ashish-chaudharys-innovative-approach/articleshow/118384135.cms"),
- ("ET Now Luxe", "https://www.etnownews.com/et-now-luxe/bobby-deol-in-jaipur-for-aashram-season-4-inside-vijayran-palace-where-a-presidential-suite-with-private-pool-and-garden-costs-rs-43000-a-night-article-156253637"),
- ("Republic World", "https://www.republicworld.com/initiatives/young-entrepreneur-ashish-chaudhary-sets-new-standards-of-luxury-in-rajasthan"),
- ("WeddingSutra", "https://weddingsutra.com/real-weddings/featured-weddings/sonia-and-akshit-jaipur/"),
+ ("ELLE India", "https://elle.in/travel/a-royal-sojourn-inside-the-vijayran-palace-10492968", "assets/img/press/logos/elle-india.png", "1.65rem"),
+ ("The Times of India", "https://timesofindia.indiatimes.com/life-style/spotlight/hospitality-industry-gets-a-boost-with-ashish-chaudharys-innovative-approach/articleshow/118384135.cms", "assets/img/press/logos/times-of-india.png", "1.05rem"),
+ ("ET Now", "https://www.etnownews.com/et-now-luxe/bobby-deol-in-jaipur-for-aashram-season-4-inside-vijayran-palace-where-a-presidential-suite-with-private-pool-and-garden-costs-rs-43000-a-night-article-156253637", "assets/img/press/logos/et-now.png", "1.2rem"),
+ ("Republic World", "https://www.republicworld.com/initiatives/young-entrepreneur-ashish-chaudhary-sets-new-standards-of-luxury-in-rajasthan", "assets/img/press/logos/republic.svg", "1.15rem"),
+ ("WeddingSutra", "https://weddingsutra.com/real-weddings/featured-weddings/sonia-and-akshit-jaipur/", "assets/img/press/logos/weddingsutra.png", "1.75rem"),
 ]
 

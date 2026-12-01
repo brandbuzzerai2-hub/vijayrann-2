@@ -129,7 +129,28 @@ def footer():
     soc = "".join(f'<a href="{h}" aria-label="{n}">{ICONS[n]}</a>' for n, h in SOCIAL)
     return f"""<footer class="footer">
  <div class="f-top"><a class="f-logo" href="{u()}"><img class="f-crest" src="{P.R}assets/img/crest.png" alt="Royal Quest Resorts & Hotels crest" width="210" height="214"><img class="f-word" src="{P.R}assets/img/logo-gold.svg" alt="The Vijayran Palace by Royal Quest Resorts" width="323" height="72"></a>
-  <div class="f-badges"><span class="f-badge"><span>4.5<small>Trip-<br>advisor</small></span></span><span class="p-s" style="color:var(--sand)">Rated 4.5 of 5 on Tripadvisor<br>from 284 guest reviews</span></div></div>
+  <div class="f-badges" data-rating-rotator aria-live="polite">
+   <div class="f-rating-track">
+    <div class="f-rating-item is-active" data-rating-item>
+     <span class="f-rlogo is-ta"><img src="{P.R}assets/img/ratings/tripadvisor.svg" alt="Tripadvisor logo" width="26" height="26"></span>
+     <div class="f-rcopy">
+      <div class="f-rtitle">Rated <strong>4.5</strong> of 5 on Tripadvisor</div>
+      <div class="f-rsub">From 284 guest reviews &middot; Circle of Excellence</div>
+     </div>
+    </div>
+    <div class="f-rating-item" data-rating-item>
+     <span class="f-rlogo is-gg"><img src="{P.R}assets/img/ratings/google.svg" alt="Google logo" width="24" height="24"></span>
+     <div class="f-rcopy">
+      <div class="f-rtitle">Rated <strong>4.4</strong> of 5 on Google</div>
+      <div class="f-rsub">From 1,300+ verified guest reviews</div>
+     </div>
+    </div>
+   </div>
+   <div class="f-rdots" aria-label="Switch platform rating">
+    <button type="button" class="f-rdot is-active" data-rating-dot="0" aria-label="Tripadvisor rating"></button>
+    <button type="button" class="f-rdot" data-rating-dot="1" aria-label="Google rating"></button>
+   </div>
+  </div></div>
  <div class="f-grid">
   <div><p class="f-h">Contact Us</p>
    <p class="f-lbl">Reservations:</p><p class="f-txt"><a class="ul" href="mailto:{EMAIL}">{EMAIL}</a><br><a class="ul" href="tel:{TEL_ROOMS}">{PHONE_ROOMS}</a></p>
@@ -316,17 +337,17 @@ def room_gallery(r):
 
 def story(title_html, text, cta, images, head="t-l"):
     first_img = images[0].split("/")[-1] if images else ""
-    if "In-Yoga" in first_img:
+    if "In-Yoga" in first_img or "morning-yoga" in first_img:
         kicker = "ARAVALLI RHYTHM"
         cards = [
-            {"theme": "Dawn",        "title": "Sunrise Yoga Lawns",        "img": "2021/05/In-Yoga-1.jpg"},
+            {"theme": "Dawn",        "title": "Sunrise Yoga Lawns",        "img": "activities/morning-yoga.jpg"},
             {"theme": "Equestrian",  "title": "Marwari Horse Trails",      "img": "2021/06/horse-img.jpg"},
-            {"theme": "Wilderness",  "title": "Aravalli Jeep Safaris",     "img": "2021/05/jeep-safari.jpg"},
+            {"theme": "Wilderness",  "title": "Aravalli Jeep Safaris",     "img": "activities/jeep-safari.jpg"},
             {"theme": "Still Water", "title": "Ambar Taal Infinity Pool",  "img": "2021/06/ambertallpool-img.jpg"},
-            {"theme": "Caravan",     "title": "Dune & Ridge Camel Rides",  "img": "2021/05/camel-ride.jpg"},
-            {"theme": "Elephants",   "title": "Amber Foothill Walks",      "img": "2021/05/Lunch-with-elephant.jpg"},
-            {"theme": "Birdsong",    "title": "Native Avian Sanctuaries",  "img": "2021/05/bird.jpg"},
-            {"theme": "Twilight",    "title": "Folk Nights Under Stars",   "img": "2021/05/rajfolk.jpg"},
+            {"theme": "Caravan",     "title": "Dune & Ridge Camel Rides",  "img": "activities/camel-caravan.jpg"},
+            {"theme": "Elephants",   "title": "Amber Foothill Walks",      "img": "activities/elephant-amber.jpg"},
+            {"theme": "Birdsong",    "title": "Native Avian Sanctuaries",  "img": "activities/bird-watching.jpg"},
+            {"theme": "Twilight",    "title": "Folk Nights Under Stars",   "img": "activities/folk-kalbelia.jpg"},
         ]
     elif "g2.jpg" in first_img:
         kicker = "HERITAGE & CRAFT"
@@ -350,7 +371,7 @@ def story(title_html, text, cta, images, head="t-l"):
             {"theme": "Royal Dining",   "title": "Swarn Mahal Chambers",      "img": "2021/05/dining-01.jpg"},
             {"theme": "Haveli Aangans", "title": "Courtyard Haveli Suites",   "img": "2021/05/cou-02.jpg"},
             {"theme": "Durbar Craft",   "title": "Raj Mahal Fresco Hall",     "img": "2021/06/g2.jpg"},
-            {"theme": "Evenings",       "title": "Rajasthani Folk Nights",    "img": "2021/05/rajfolk.jpg"},
+            {"theme": "Evenings",       "title": "Rajasthani Folk Nights",    "img": "activities/folk-kalbelia.jpg"},
         ]
 
     col_a = ""
@@ -390,7 +411,7 @@ def story(title_html, text, cta, images, head="t-l"):
 DAY_CLOCK_ACTIVITIES = [
   {"time": "5:30 AM",  "period": "Dawn",      "angle_h": 162.5, "angle_m": 180,
    "label": "Sunrise Yoga & Pranayama",
-   "img":   "2021/05/In-Yoga-1.jpg",
+   "img":   "activities/morning-yoga.jpg",
    "desc":  "Begin with guided yoga to birdsong as the sun crests the Aravalli ridge. Breathe in the cool dawn air and greet the day in stillness.",
    "palette": "#e8b89a", "txt": "#5c2f1a"},
   {"time": "8:00 AM",  "period": "Morning",   "angle_h": 240,   "angle_m": 0,
@@ -400,12 +421,12 @@ DAY_CLOCK_ACTIVITIES = [
    "palette": "#f4e3b2", "txt": "#5a3e10"},
   {"time": "2:00 PM",  "period": "Afternoon", "angle_h": 60,    "angle_m": 0,
    "label": "Royal Jeep Safari",
-   "img":   "2021/05/jeep-safari.jpg",
+   "img":   "activities/jeep-safari.jpg",
    "desc":  "Venture deep into the Aravallis on an open jeep safari. Spot migratory birds, ancient rock formations and wild Rajasthan in full afternoon light.",
    "palette": "#f0ead8", "txt": "#3a2a10"},
   {"time": "6:30 PM",  "period": "Evening",   "angle_h": 195,   "angle_m": 180,
    "label": "Rajasthani Folk Evening",
-   "img":   "2021/05/rajfolk.jpg",
+   "img":   "activities/folk-kalbelia.jpg",
    "desc":  "As dusk paints the hills amber, the palace courtyard comes alive with Kalbeliya dance, Ravanahatha strings and the warm glow of diyas.",
    "palette": "#c96a2a", "txt": "#fff3e8"},
   {"time": "9:00 PM",  "period": "Night",     "angle_h": 270,   "angle_m": 0,
@@ -795,13 +816,16 @@ def in_the_media():
         return out
 
     outlets = "".join(
-        f'<a class="press-outlet" href="{e(href)}" target="_blank" rel="noopener noreferrer">{e(name)}</a>'
-        for name, href in PRESS_OUTLETS
+        f'<a class="press-outlet" href="{e(href)}" target="_blank" rel="noopener noreferrer" aria-label="{e(name)}">'
+        f'<img src="{P.R}{e(logo)}" alt="{e(name)}" style="--logo-h:{e(h)}" decoding="async">'
+        f'</a>'
+        for name, href, logo, h in PRESS_OUTLETS
     )
     return (
         f'<section class="press-sec" id="press">'
         f'<div class="press-inner">'
         f'<div class="press-head" data-fade>'
+        f'<div class="press-head-top">'
         f'<div class="press-head-l">'
         f'{ORN_L}'
         f'<p class="lbl">In the Media</p>'
@@ -809,17 +833,16 @@ def in_the_media():
         f'</div>'
         f'<p class="p press-lead">Dispatches from lifestyle magazines, wedding chronicles, and national news profiling life inside The Vijayran Palace.</p>'
         f'</div>'
+        f'<div class="press-bar">'
+        f'<span class="press-bar-tag">Featured In</span>'
+        f'<div class="press-outlets" aria-label="Featured Publications">{outlets}</div>'
+        f'</div>'
+        f'</div>'
         f'</div>'
         f'<div class="press-stage" aria-label="Press and Editorial Articles">'
         f'<div class="press-track">'
         f'<div class="press-half">{render_cards(False)}</div>'
         f'<div class="press-half" aria-hidden="true">{render_cards(True)}</div>'
-        f'</div>'
-        f'</div>'
-        f'<div class="press-inner">'
-        f'<div class="press-strip" aria-label="Featured Publications">'
-        f'<span class="press-strip-lbl">Featured In</span>'
-        f'<div class="press-outlets">{outlets}</div>'
         f'</div>'
         f'</div></section>'
     )
@@ -1352,7 +1375,7 @@ def build():
           + room_gallery(r)
           + experiences("Experiences", "Every stay at The Vijayran Palace is an invitation to explore Rajasthan's culture, its hills and its wildlife, or simply to slow down.",
                         [{"img": p, "title": t, "text": d} for t, p, d in EXPERIENCES])
-          + feature("2021/05/rajfolk.jpg", "Every evening", "Rajasthani folk music under the stars",
+          + feature("activities/folk-kalbelia.jpg", "Every evening", "Rajasthani folk music under the stars",
                     "The land of the Ravanahatha, Kalbeliya and Ghoomar. The palace comes alive with an evening of dance, music and festivity, filled with traditional Rajasthani folk songs.", rev=True, short=True)
           + info("Palace Information", "Everything you need to prepare for your stay, from directions to what to pack and the best time to visit.", INFO, btn("Read all FAQs", u("faq"), "line"))
           + quote(0)
@@ -1428,12 +1451,12 @@ def build():
               "<p>A village safari, a majestic elephant ride, a trail on spirited Marwari horses, an open jeep expedition, or simply gazing at the magnificent night sky. Set in a culturally vibrant region, the palace introduces its guests to an India rich in customs, traditions and living artistry.</p>"
               "<p>Every day unfolds at the pace you choose—from dawn pranayama on dewy lawns and birdwatching across over 150 native species to evening Ravanahatha and Kalbeliya performances around flickering lanterns.</p>", kicker="CURATED EXPERIENCES &middot; CULTURE &amp; WILDERNESS")
       + experiences("Experiences", "Choose your pace: active mornings, cultural evenings and quiet moments in between.", [{"img": p, "title": t, "text": d} for t, p, d in EXPERIENCES])
-      + feature("2021/05/rajfolk.jpg", "Every evening", "Rajasthani folk music under the stars",
+      + feature("activities/folk-kalbelia.jpg", "Every evening", "Rajasthani folk music under the stars",
                 "The land of the Ravanahatha, Kalbeliya and Ghoomar. The Vijayran Palace brings you an evening of dance, music and festivity filled with traditional Rajasthani folk songs and dances.")
       + story('Slow mornings, <span class="soft">wild</span> afternoons',
               "Begin with guided yoga to birdsong, spend the afternoon on horseback or on a jeep safari in the Aravallis, and end the day by the Ambar Taal pool as the sun sets over the hills.",
-              btn("Explore our stays", u("accommodation"), "dark"), ["2021/05/In-Yoga-1.jpg","2021/06/horse-img.jpg","2021/05/camel-ride.jpg","2021/05/jeep-safari.jpg","2021/05/bird.jpg"])
-      + feature("2021/05/Lunch-with-elephant.jpg", "Near Amer", "Elephant ride with lunch or dinner",
+              btn("Explore our stays", u("accommodation"), "dark"), ["activities/morning-yoga.jpg","2021/06/horse-img.jpg","activities/camel-caravan.jpg","activities/jeep-safari.jpg","activities/bird-watching.jpg"])
+      + feature("activities/elephant-amber.jpg", "Near Amer", "Elephant ride with lunch or dinner",
                 "A short drive takes you through the scenic beauty of Amer. Feed the elephants, ride through the hills, spot birds and finish with local delicacies.", rev=True, short=True)
       + info("Good to know", "Plan your activities with our front office team on arrival.", [("Safety", FAQ[7][1]), ("What to pack", PACK), ("Weather", '<span class="wx-inline" data-wx="inline" hidden></span>' + WEATHER)])
       + quote(1))
