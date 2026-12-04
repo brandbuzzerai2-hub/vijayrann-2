@@ -15,7 +15,8 @@ def u(slug=""): return P.R + (slug + "/" if slug else "")
 def img(path, alt="", eager=False, cls=""):
     c = f' class="{cls}"' if cls else ""
     attrs = ' fetchpriority="high" decoding="sync"' if eager else ' loading="lazy" decoding="async"'
-    return f'<img{c} src="{P.R}media/wp-content/uploads/{path}" data-live="{LIVE}{path}" alt="{e(alt)}"{attrs}>'
+    live = "" if path.startswith(("zip-stays/", "activities/", "wedding-drive/")) else f' data-live="{LIVE}{path}"'
+    return f'<img{c} src="{P.R}media/wp-content/uploads/{path}"{live} alt="{e(alt)}"{attrs}>'
 def roll(t): return f'<span class="roll"><span>{t}</span><span aria-hidden="true">{t}</span></span>'
 def btn(t, href, kind="gold", extra=""): return f'<a class="btn btn-{kind}" href="{href}"{extra}>{roll(t)}</a>'
 ARW = '<svg class="arw" viewBox="0 0 8 6" fill="currentColor"><path d="M7.06.73 4 3.78.94.73 0 1.67l4 4 4-4z"/></svg>'
@@ -114,7 +115,7 @@ def nav(light):
              ("Call reservations",PHONE_ROOMS,f"tel:{TEL_ROOMS}","2021/06/Main-Gate.jpg")]
     bk = "".join(f'<a class="book-item" href="{h}"><div class="im">{img(p,t)}</div><div class="tx"><b>{t}</b><small>{s}</small></div></a>' for t, s, h, p in books)
     return f"""<header class="nav{' is-light' if light else ''}">
- <div class="nav-l"><button class="nav-menu" aria-label="Menu" aria-expanded="false"><span class="burger"><i></i><i></i><i></i></span><span class="roll"><span>Menu</span><span>Close</span></span></button><button class="wx-chip" data-wx="chip" aria-label="Live weather at the palace, tap to switch °C/°F" hidden><span class="wx-ico" data-wx="icon"></span><span data-wx="place">Kukas, Jaipur</span><b data-wx="temp"></b></button></div>
+ <div class="nav-l"><button class="nav-menu" aria-label="Menu" aria-expanded="false"><span class="burger"><i></i><i></i><i></i></span><span class="roll"><span>Menu</span><span>Close</span></span></button></div>
  <a class="logo" href="{u()}" aria-label="The Vijayran Palace by Royal Quest Resorts — home"><img class="lg-w" src="{P.R}assets/img/logo-white.svg" alt="The Vijayran Palace by Royal Quest Resorts" width="323" height="72"><img class="lg-g" src="{P.R}assets/img/logo-gold.svg" alt="" aria-hidden="true" width="323" height="72"></a>
  <div class="book"><button class="btn btn-gold" aria-haspopup="true">{roll('Book now')}{ARW}</button><div class="book-panel">{bk}</div></div>
 </header>
@@ -193,7 +194,7 @@ def page(path, title, desc, body, light=False, schema=None):
 <meta property="og:type" content="website"><meta property="og:site_name" content="The Vijayran Palace"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">
 <link rel="icon" href="{P.R}assets/img/crest.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Italianno&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..500;1,6..72,200..500&family=Hanken+Grotesk:wght@300;400;500;600&family=Great+Vibes&family=Italianno&display=swap">
 {(f'<link rel="preconnect" href="https://use.typekit.net" crossorigin><link rel="stylesheet" href="https://use.typekit.net/{ADOBE_FONTS_KIT}.css">' if ADOBE_FONTS_KIT else "")}
 <link rel="stylesheet" href="{P.R}assets/css/site.css">
 {ld}
@@ -296,6 +297,34 @@ def rail_ui(dots=False):
     if dots: return '<div class="dots"></div>'
     return f'<div class="rail-ui"><div class="rail-bar"><i></i></div><div class="rail-btns"><button data-prev aria-label="Previous">{ARR_L}</button><button data-next aria-label="Next">{ARR_R}</button></div></div>'
 
+def stays_rail(title_html, text, items, kicker="SANCTUARY &amp; ACCOMMODATION"):
+    cards = ""
+    for i, it in enumerate(items):
+        cards += (
+            f'<a class="stays-cd rv" style="--rd:{(i % 4) * 0.08:.2f}s" href="{it["href"]}" draggable="false">'
+            f'<div class="stays-ph">{img(it["img"], it["title"], eager=True, cls="stays-img")}</div>'
+            f'<p class="ca-meta stays-meta">{it["meta"]}</p>'
+            f'<h3>{it["title"]}</h3>'
+            f'<p class="stays-short">{it["text"]}</p>'
+            f'<span class="stays-more ul">{it.get("link_label", "Discover more")}</span>'
+            f'</a>'
+        )
+    return (
+        f'<section class="stays-pin" id="stays">'
+        f'<div class="stays-rail">'
+        f'<div class="stays-tx">'
+        f'{ORN_L}'
+        f'<p class="lbl">{kicker}</p>'
+        f'<h2 class="t-l stays-title" data-split>{title_html}</h2>'
+        f'<p class="p stays-lead" data-split="text">{text}</p>'
+        f'</div>'
+        f'<div class="stays-stage">'
+        f'<div class="stays-sc" id="staysSc">{cards}</div>'
+        f'<div class="stays-pr" aria-hidden="true"><span id="staysPb"></span></div>'
+        f'</div>'
+        f'</div></section>'
+    )
+
 def collection(title, text, cta, items, bg="", extra_attrs="", kicker="SANCTUARY &amp; ACCOMMODATION", split=False):
     k_html = f'<p class="lbl">{kicker}</p>' if kicker else ""
     if split:
@@ -379,7 +408,7 @@ def story(title_html, text, cta, images, head="t-l"):
     for i, c in enumerate(cards):
         card_html = (
             f'<article class="sc-card">'
-            f'<div class="sc-frame">{img(c["img"], c["title"], eager=(i < 4), cls="sc-img")}</div>'
+            f'<div class="sc-frame fr">{img(c["img"], c["title"], eager=(i < 4), cls="sc-img")}</div>'
             f'<div class="sc-card-body">'
             f'<p class="sc-card-lbl">{c["theme"]}</p>'
             f'<h3 class="sc-card-title">{c["title"]}</h3>'
@@ -483,7 +512,7 @@ def day_clock_section():
         slides_html += f"""
       <div class="dcs-slide{active}" data-idx="{i}">
         <div class="dcs-img-wrap">
-          <div class="dcs-img-inner">{img(s["img"], s["label"], eager=(i == 0))}</div>
+          <div class="dcs-img-inner">{img(s["img"], s["label"], eager=True)}</div>
         </div>
         <div class="dcs-info">
           <div class="dcs-line"></div>
@@ -740,7 +769,7 @@ def itinerary(title_html, text, cta):
     ]
     cards = "".join(
         f'<a class="itin-card" href="{u("top-holiday-resort-in-jaipur-for-family")}">'
-        f'<div class="itin-strip"><img src="{P.R}{img_path}" alt="{e(alt)}" decoding="async"></div>'
+        f'<div class="itin-strip fr"><img src="{P.R}{img_path}" alt="{e(alt)}" decoding="async"></div>'
         f'<div class="itin-cap">'
         f'<span class="itin-name">{e(name)}</span>'
         f'<span class="itin-dist">{e(dist)}</span>'
@@ -954,7 +983,7 @@ def wedding_home():
 
     <div class="hw-stage" id="hwStage" data-fade>
       <div class="hw-stage-media">
-        <div class="hw-arch-frame">
+        <div class="hw-arch-frame fr">
           <img id="hwMainImg" class="hw-main-img" src="{P.R}media/wp-content/uploads/{v0['img']}" alt="{v0['name']}">
         </div>
       </div>
@@ -1319,11 +1348,11 @@ def build():
     # HOME — same section order as thesujanlife.com
     P.R = ""
     exp_items = [{"img": p, "title": t, "text": d} for t, p, d in EXPERIENCES]
-    body = (hero("assets/video/hero-poster.jpg", "Where dreams come true and once-in-a-lifetime memories are born.", video="assets/video/hero.mp4")
+    body = (hero("assets/video/hero-poster.jpg", "Where dreams come true, and once-in-a-lifetime <em>memories</em> are born.", video="assets/video/hero.mp4")
       + intro('A palace for the <span class="soft">romantic,</span> the celebrant, and those in search of <span class="soft">stillness.</span>',
               "<p>Soaring yellow-sandstone chhatris, hand-carved jharokha balconies and tranquil Mughal courtyards, twelve kilometres north of Amber Fort and a world away from the city.</p>")
-      + collection("Ways to live like royalty", "Six kinds of residence, from private-pool villas to a suite framed by a hand-carved jharoka.",
-                   "", room_items(ROOMS), split=True)
+      + stays_rail('Ways to live <span class="soft">like royalty</span>', "Six kinds of residence, from private-pool villas to a suite framed by a hand-carved jharoka.",
+                   room_items(ROOMS))
       + cert(["2021/06/Main-Gate.jpg", "2023/05/banner-01-1.jpg", "2021/06/ambertallpool-img.jpg", "2021/05/dining-01.jpg", "2021/06/g10.jpg"], "Tripadvisor · 4.5 of 5", f"“{REVIEWS[1][0]}”")
       + story('A heritage palace <span class="soft">woven into</span> the Aravalli hills',
               "Old-world Jaipur craftsmanship paired with private-pool sanctuary and unhurried Aravalli hospitality.",
