@@ -196,7 +196,7 @@ def page(path, title, desc, body, light=False, schema=None):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..500;1,6..72,200..500&family=Hanken+Grotesk:wght@300;400;500;600&family=Great+Vibes&family=Italianno&display=swap">
 {(f'<link rel="preconnect" href="https://use.typekit.net" crossorigin><link rel="stylesheet" href="https://use.typekit.net/{ADOBE_FONTS_KIT}.css">' if ADOBE_FONTS_KIT else "")}
-<link rel="stylesheet" href="{P.R}assets/css/site.css?v=20261207h">
+<link rel="stylesheet" href="{P.R}assets/css/site.css?v=20261207i">
 {ld}
 </head>
 <body>
@@ -214,7 +214,7 @@ def page(path, title, desc, body, light=False, schema=None):
 {footer()}
 <script src="{V}gsap.min.js"></script><script src="{V}ScrollTrigger.min.js"></script><script src="{V}SplitText.min.js"></script>
 <script src="{V}Draggable.min.js"></script><script src="{V}InertiaPlugin.min.js"></script><script src="{V}lenis.min.js"></script>
-<script src="{P.R}assets/js/site.js?v=20261207h"></script>
+<script src="{P.R}assets/js/site.js?v=20261207i"></script>
 </body>
 </html>"""
     full = os.path.join(OUT, path); os.makedirs(os.path.dirname(full) or OUT, exist_ok=True)
@@ -1609,7 +1609,7 @@ def build():
               "<p>Soaring yellow-sandstone chhatris, hand-carved jharokha balconies and tranquil Mughal courtyards, twelve kilometres north of Amber Fort and a world away from the city.</p>")
       + stays_rail('Ways to live <span class="soft">like royalty</span>', "Six kinds of residence, from private-pool villas to a suite framed by a hand-carved jharoka.",
                    room_items(ROOMS))
-      + cert(["2021/06/Main-Gate.jpg", "2023/05/banner-01-1.jpg", "2021/06/ambertallpool-img.jpg", "2021/05/dining-01.jpg", "2021/06/g10.jpg"], "Tripadvisor · 4.5 of 5", f"“{REVIEWS[1][0]}”")
+      + cert(["wedding-drive/courtyard-floral-canopy.jpg", "zip-stays/pv-master-bed.jpg", "zip-stays/jharokha-palace-facade.jpg", "wedding-drive/mahalbagh-mandap-night.jpg", "zip-stays/pv-dine-pool.jpg"], "Tripadvisor · 4.5 of 5", f"“{REVIEWS[1][0]}”")
       + story('A heritage palace <span class="soft">woven into</span> the Aravalli hills',
               "Old-world Jaipur craftsmanship paired with private-pool sanctuary and unhurried Aravalli hospitality.",
               btn("Discover our story", u("about-us-luxury-resort-of-jaipur"), "dark") + btn("Royal Palace Stroll", u("royal-heritage-stroll"), "line"), STORY_IMGS)

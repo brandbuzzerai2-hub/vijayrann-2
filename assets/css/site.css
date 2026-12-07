@@ -2444,7 +2444,7 @@ form.sent{display:none}form.sent+.form-ok{display:block}
   position: relative;
   width: 100%;
   max-width: 36rem;
-  justify-self: center;
+  justify-self: end;
 }
 .dcs-slides {
   display: grid;
@@ -2539,7 +2539,7 @@ form.sent{display:none}form.sent+.form-ok{display:block}
     gap: 3rem;
   }
   .dcs-clock-wrap { width: 15.5rem; height: 15.5rem; }
-  .dcs-activity-col { max-width: 28rem; }
+  .dcs-activity-col { max-width: 28rem; justify-self: center; }
 }
 @media (max-width: 600px) {
   .dcs-clock-wrap { width: 14rem; height: 14rem; }
