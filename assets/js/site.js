@@ -402,13 +402,13 @@
     const pin = () => {
       if (innerWidth <= 991) {
         stg.style.height = '';
-        if (window.ScrollTrigger) ScrollTrigger.refresh();
+        requestAnimationFrame(() => window.ScrollTrigger && ScrollTrigger.refresh());
         return;
       }
       trv = Math.max(0, sc.scrollWidth - sc.clientWidth);
       stg.style.height = (innerHeight + trv) + 'px';
       mv();
-      if (window.ScrollTrigger) ScrollTrigger.refresh();
+      requestAnimationFrame(() => window.ScrollTrigger && ScrollTrigger.refresh());
     };
     addEventListener('scroll', mv, { passive: true });
     if (lenis) lenis.on('scroll', mv);
@@ -831,17 +831,132 @@
       }
     });
 
-    /* 10. Heritage Landmarks Horizontal Strips (.itin): calm staggered reveal */
+    /* 10. Interactive Royal Cartography Map (#itinerary): route drawing, marker glide & landmark preview */
     $$('.itin').forEach(sec => {
-      const copy = $('.itin-copy', sec), cards = $$('.itin-card', sec);
+      const copy = $('.itin-copy', sec), stage = $('[data-royal-map]', sec);
       if (copy) gsap.fromTo(copy, { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 1.0, ease: 'power3.out', scrollTrigger: { trigger: sec, start: 'top 86%', once: true } });
-      if (cards.length) {
-        gsap.fromTo(cards,
-          { y: 28, opacity: 0 },
-          { y: 0, opacity: 1, duration: 1.0, stagger: 0.09, ease: 'power3.out',
-            scrollTrigger: { trigger: sec, start: 'top 84%', once: true } }
-        );
+      if (!stage) return;
+      gsap.fromTo(stage, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 1.05, delay: 0.08, ease: 'power3.out', scrollTrigger: { trigger: sec, start: 'top 84%', once: true } });
+
+      const stops = $$('.rm-stop', sec);
+      const pins = $$('[data-rm-pin]', stage);
+      const plate = $('#isoPlate', stage);
+      const trail = $('#itinRouteTrail', stage);
+      const marker = $('#itinMarker', stage);
+      const cardImg = $('#rmCardImg', stage);
+      const cardDist = $('#rmCardDist', stage);
+      const cardDrive = $('#rmCardDrive', stage);
+      const cardTitle = $('#rmCardTitle', stage);
+      const cardNote = $('#rmCardNote', stage);
+      if (!pins.length || !trail) return;
+
+      /* Subtle 2.5D pointer perspective tilt on desktop */
+      if (plate && !reduce && matchMedia('(hover: hover)').matches) {
+        stage.addEventListener('mousemove', e => {
+          if (innerWidth <= 991) return;
+          const r = stage.getBoundingClientRect();
+          const nx = (e.clientX - r.left) / r.width - 0.5;
+          const ny = (e.clientY - r.top) / r.height - 0.5;
+          plate.style.setProperty('--iso-rx', (46 - ny * 7).toFixed(2) + 'deg');
+          plate.style.setProperty('--iso-rz', (-20 + nx * 8).toFixed(2) + 'deg');
+        });
+        stage.addEventListener('mouseleave', () => {
+          plate.style.setProperty('--iso-rx', '46deg');
+          plate.style.setProperty('--iso-rz', '-20deg');
+        });
       }
+
+      const totalLen = trail.getTotalLength();
+      trail.style.strokeDasharray = totalLen;
+
+      // Compute exact SVG arc-length along #itinRouteTrail for each pin
+      const stopLens = pins.map(pin => {
+        const px = parseFloat(pin.dataset.x), py = parseFloat(pin.dataset.y);
+        let bestL = 0, bestD = Infinity;
+        const steps = 160;
+        for (let k = 0; k <= steps; k++) {
+          const l = (k / steps) * totalLen;
+          const pt = trail.getPointAtLength(l);
+          const d = (pt.x - px) ** 2 + (pt.y - py) ** 2;
+          if (d < bestD) { bestD = d; bestL = l; }
+        }
+        return bestL;
+      });
+
+      const state = { len: stopLens[1] ?? 0 };
+      const applyLen = l => {
+        trail.style.strokeDashoffset = Math.max(0, totalLen - l);
+        if (marker) {
+          const pt = trail.getPointAtLength(Math.max(0, Math.min(totalLen, l)));
+          marker.setAttribute('transform', `translate(${pt.x.toFixed(1)},${pt.y.toFixed(1)})`);
+        }
+      };
+      applyLen(state.len);
+
+      let curIdx = 1, timer = null, hovered = false, inView = false;
+
+      const selectStop = (idx, animate = true) => {
+        curIdx = ((idx % pins.length) + pins.length) % pins.length;
+        const pin = pins[curIdx];
+        pins.forEach((p, i) => p.classList.toggle('is-active', i === curIdx));
+        stops.forEach((b, i) => {
+          b.classList.toggle('is-active', i === curIdx);
+          b.setAttribute('aria-pressed', String(i === curIdx));
+        });
+
+        const targetLen = stopLens[curIdx] ?? 0;
+        if (animate && !reduce) {
+          gsap.killTweensOf(state);
+          gsap.to(state, { len: targetLen, duration: 1.05, ease: 'power3.inOut', onUpdate: () => applyLen(state.len) });
+        } else {
+          state.len = targetLen;
+          applyLen(targetLen);
+        }
+
+        if (cardTitle) cardTitle.textContent = pin.dataset.name || '';
+        if (cardDist) cardDist.textContent = pin.dataset.dist || '';
+        if (cardDrive) cardDrive.textContent = pin.dataset.drive || '';
+        if (cardNote) cardNote.textContent = pin.dataset.note || '';
+        if (cardImg && pin.dataset.img && cardImg.getAttribute('src') !== pin.dataset.img) {
+          cardImg.classList.add('is-swapping');
+          setTimeout(() => {
+            cardImg.src = pin.dataset.img;
+            cardImg.alt = pin.dataset.name || '';
+            cardImg.classList.remove('is-swapping');
+          }, 160);
+        }
+      };
+
+      const arm = () => {
+        clearTimeout(timer);
+        if (reduce || hovered || !inView) return;
+        timer = setTimeout(() => {
+          if (!hovered && inView) selectStop(curIdx + 1, true);
+          arm();
+        }, 3600);
+      };
+
+      stops.forEach((b, i) => {
+        b.addEventListener('click', () => { selectStop(i, true); arm(); });
+        b.addEventListener('mouseenter', () => { hovered = true; clearTimeout(timer); selectStop(i, true); });
+      });
+      pins.forEach((p, i) => {
+        p.addEventListener('click', () => { selectStop(i, true); arm(); });
+        p.addEventListener('mouseenter', () => { hovered = true; clearTimeout(timer); selectStop(i, true); });
+        p.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectStop(i, true); } });
+      });
+
+      sec.addEventListener('mouseleave', () => { hovered = false; arm(); });
+
+      ScrollTrigger.create({
+        trigger: sec,
+        start: 'top 85%',
+        end: 'bottom 15%',
+        onEnter: () => { inView = true; arm(); },
+        onEnterBack: () => { inView = true; arm(); },
+        onLeave: () => { inView = false; clearTimeout(timer); },
+        onLeaveBack: () => { inView = false; clearTimeout(timer); }
+      });
     });
 
     /* 11b. Inner page headers (.ph), split grids & review ledgers */
@@ -1482,45 +1597,56 @@
   })();
 
   /* ==========================================================================
-     STORY EDITORIAL — CALM DUAL-COLUMN PARALLAX & SETTLED REVEAL
+     STORY EDITORIAL — 3-CARD PAVILION ACCORDION WITH MANDATORY PINNED SCROLL
      ========================================================================== */
   $$('.story-chronicle').forEach(sec => {
-    const sticky = $('.sc-sticky', sec), colB = $('.sc-col-b', sec);
-    const cards = $$('.sc-card', sec);
-    if (!cards.length || typeof ScrollTrigger === 'undefined' || reduce) return;
+    const blades = $$('.pav-blade', sec);
+    const countEl = $('[data-pav-count]', sec);
+    const fillEl = $('[data-pav-fill]', sec);
+    if (!blades.length) return;
 
-    if (sticky) {
-      gsap.fromTo(sticky, { y: 22, opacity: 0 }, {
-        y: 0, opacity: 1, duration: 1.0, ease: 'power3.out',
-        scrollTrigger: { trigger: sec, start: 'top 86%', once: true }
+    let activeIdx = 0;
+    const total = blades.length;
+    const setActive = (idx, progress) => {
+      const clamped = Math.max(0, Math.min(total - 1, idx));
+      if (clamped !== activeIdx) {
+        activeIdx = clamped;
+        blades.forEach((b, i) => {
+          b.classList.toggle('is-active', i === clamped);
+        });
+        if (countEl) countEl.textContent = `0${clamped + 1} / 0${total}`;
+      }
+      if (fillEl) {
+        const p = typeof progress === 'number'
+          ? Math.max(1 / total, Math.min(1, (1 / total) + progress * (1 - 1 / total)))
+          : (clamped + 1) / total;
+        fillEl.style.transform = `scaleX(${p.toFixed(4)})`;
+      }
+    };
+
+    let pinSt = null;
+    if (typeof ScrollTrigger !== 'undefined' && !reduce) {
+      ScrollTrigger.matchMedia({
+        '(min-width: 992px)': () => {
+          pinSt = ScrollTrigger.create({
+            trigger: sec,
+            start: 'top top',
+            end: () => `+=${Math.round(window.innerHeight * 3.2)}`,
+            pin: true,
+            scrub: true,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            onUpdate: self => {
+              const idx = Math.min(total - 1, Math.floor(self.progress * total));
+              setActive(idx, self.progress);
+            }
+          });
+          return () => {
+            if (pinSt) { pinSt.kill(); pinSt = null; }
+          };
+        }
       });
     }
-
-    ScrollTrigger.matchMedia({
-      '(min-width: 992px)': () => {
-        if (colB) {
-          gsap.fromTo(colB, { y: 26 }, {
-            y: -26, ease: 'none',
-            scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: 0.8 }
-          });
-        }
-      }
-    });
-
-    cards.forEach((card, idx) => {
-      const im = $('.sc-img', card);
-      gsap.fromTo(card, { y: 24, opacity: 0 }, {
-        y: 0, opacity: 1, duration: 0.95, delay: (idx % 2) * 0.08, ease: 'power3.out',
-        scrollTrigger: { trigger: card, start: 'top 95%', once: true }
-      });
-      if (im) {
-        gsap.fromTo(im,
-          { yPercent: -6 },
-          { yPercent: 6, ease: 'none', force3D: true,
-            scrollTrigger: { trigger: card, start: 'top bottom', end: 'bottom top', scrub: 0.7 } }
-        );
-      }
-    });
   });
 
   /* ==========================================================================
@@ -1647,6 +1773,74 @@
       }
     });
   })();
+
+  /* ==========================================================================
+     LIVE WEDDING FILMS RAIL — AUTOPLAY, HOVER-TO-PAUSE & CLICK-FOR-AUDIO
+     ========================================================================== */
+  $$('.hw-reels-band').forEach(band => {
+    const rail = $('[data-reels-rail]', band);
+    const prev = $('[data-reels-prev]', band);
+    const next = $('[data-reels-next]', band);
+    const cards = $$('[data-reel-card]', band);
+    if (!cards.length) return;
+
+    if (prev && rail) prev.addEventListener('click', () => rail.scrollBy({ left: -420, behavior: 'smooth' }));
+    if (next && rail) next.addEventListener('click', () => rail.scrollBy({ left: 420, behavior: 'smooth' }));
+
+    let inView = true;
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(entries => {
+        inView = entries[0].isIntersecting;
+        cards.forEach(c => {
+          const v = $('.hw-reel-vid', c);
+          if (!v) return;
+          if (inView) {
+            if (!c.classList.contains('is-paused')) v.play().catch(() => {});
+          } else {
+            v.pause();
+            v.muted = true;
+            c.classList.remove('is-unmuted');
+          }
+        });
+      }, { rootMargin: '150px 0px' });
+      io.observe(band);
+    }
+
+    cards.forEach(card => {
+      const vid = $('.hw-reel-vid', card);
+      if (!vid) return;
+
+      card.addEventListener('mouseenter', () => {
+        if (!card.classList.contains('is-unmuted')) {
+          vid.pause();
+          card.classList.add('is-paused');
+        }
+      });
+      card.addEventListener('mouseleave', () => {
+        card.classList.remove('is-paused');
+        if (inView) vid.play().catch(() => {});
+      });
+
+      card.addEventListener('click', e => {
+        if (e.target.closest('.hw-reel-credit')) return;
+        const willUnmute = vid.muted;
+        cards.forEach(other => {
+          const ov = $('.hw-reel-vid', other);
+          if (ov) ov.muted = true;
+          other.classList.remove('is-unmuted');
+        });
+        if (willUnmute) {
+          vid.muted = false;
+          card.classList.add('is-unmuted');
+          card.classList.remove('is-paused');
+          vid.play().catch(() => {});
+        } else {
+          vid.muted = true;
+          card.classList.remove('is-unmuted');
+        }
+      });
+    });
+  });
 
   addEventListener('load', () => { ScrollTrigger.refresh(); setTimeout(() => ScrollTrigger.refresh(), 350); });
 })();

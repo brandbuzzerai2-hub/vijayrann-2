@@ -196,7 +196,7 @@ def page(path, title, desc, body, light=False, schema=None):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..500;1,6..72,200..500&family=Hanken+Grotesk:wght@300;400;500;600&family=Great+Vibes&family=Italianno&display=swap">
 {(f'<link rel="preconnect" href="https://use.typekit.net" crossorigin><link rel="stylesheet" href="https://use.typekit.net/{ADOBE_FONTS_KIT}.css">' if ADOBE_FONTS_KIT else "")}
-<link rel="stylesheet" href="{P.R}assets/css/site.css">
+<link rel="stylesheet" href="{P.R}assets/css/site.css?v=20261207h">
 {ld}
 </head>
 <body>
@@ -214,7 +214,7 @@ def page(path, title, desc, body, light=False, schema=None):
 {footer()}
 <script src="{V}gsap.min.js"></script><script src="{V}ScrollTrigger.min.js"></script><script src="{V}SplitText.min.js"></script>
 <script src="{V}Draggable.min.js"></script><script src="{V}InertiaPlugin.min.js"></script><script src="{V}lenis.min.js"></script>
-<script src="{P.R}assets/js/site.js"></script>
+<script src="{P.R}assets/js/site.js?v=20261207h"></script>
 </body>
 </html>"""
     full = os.path.join(OUT, path); os.makedirs(os.path.dirname(full) or OUT, exist_ok=True)
@@ -313,7 +313,6 @@ def stays_rail(title_html, text, items, kicker="SANCTUARY &amp; ACCOMMODATION"):
         f'<section class="stays-pin" id="stays">'
         f'<div class="stays-rail">'
         f'<div class="stays-tx">'
-        f'{ORN_L}'
         f'<p class="lbl">{kicker}</p>'
         f'<h2 class="t-l stays-title" data-split>{title_html}</h2>'
         f'<p class="p stays-lead" data-split="text">{text}</p>'
@@ -369,70 +368,100 @@ def story(title_html, text, cta, images, head="t-l"):
     if "In-Yoga" in first_img or "morning-yoga" in first_img:
         kicker = "ARAVALLI RHYTHM"
         cards = [
-            {"theme": "Dawn",        "title": "Sunrise Yoga Lawns",        "img": "activities/morning-yoga.jpg"},
-            {"theme": "Equestrian",  "title": "Marwari Horse Trails",      "img": "2021/06/horse-img.jpg"},
-            {"theme": "Wilderness",  "title": "Aravalli Jeep Safaris",     "img": "activities/jeep-safari.jpg"},
-            {"theme": "Still Water", "title": "Ambar Taal Infinity Pool",  "img": "2021/06/ambertallpool-img.jpg"},
-            {"theme": "Caravan",     "title": "Dune & Ridge Camel Rides",  "img": "activities/camel-caravan.jpg"},
-            {"theme": "Elephants",   "title": "Amber Foothill Walks",      "img": "activities/elephant-amber.jpg"},
-            {"theme": "Birdsong",    "title": "Native Avian Sanctuaries",  "img": "activities/bird-watching.jpg"},
-            {"theme": "Twilight",    "title": "Folk Nights Under Stars",   "img": "activities/folk-kalbelia.jpg"},
+            {"roman": "I",   "theme": "Dawn",        "title": "Sunrise Yoga Lawns",
+             "desc": "Guided pranayama on the palace lawns as morning light crests the Aravalli ridge.",
+             "img": "activities/morning-yoga.jpg"},
+            {"roman": "II",  "theme": "Equestrian",  "title": "Marwari Horse Trails",
+             "desc": "Saddle up on a noble Marwari stallion through ancient Aravalli foothill trails.",
+             "img": "2021/06/horse-img.jpg"},
+            {"roman": "III", "theme": "Wilderness",  "title": "Aravalli Jeep Safaris",
+             "desc": "Venture deep into wild Rajasthan in open heritage vehicles across rocky ridges.",
+             "img": "activities/jeep-safari.jpg"},
+            {"roman": "IV",  "theme": "Still Water", "title": "Ambar Taal Infinity Pool",
+             "desc": "A tranquil mirror of water bordered by carved sandstone baradari pavilions.",
+             "img": "2021/06/ambertallpool-img.jpg"},
+            {"roman": "V",   "theme": "Twilight",    "title": "Folk Nights Under Stars",
+             "desc": "Kalbeliya dance, Manganiyar melodies, and lantern-lit courtyards as dusk settles.",
+             "img": "activities/folk-kalbelia.jpg"},
         ]
     elif "g2.jpg" in first_img:
         kicker = "HERITAGE & CRAFT"
         cards = [
-            {"theme": "Raj Mahal",    "title": "Botanical Fresco Vaults",   "img": "2021/06/g2.jpg"},
-            {"theme": "Carved Stone", "title": "Sandstone Jharokhas",       "img": "2021/06/g4.jpg"},
-            {"theme": "Rang Mahal",   "title": "Illuminated Amphitheatre",  "img": "2021/06/g5.jpg"},
-            {"theme": "Vistas",       "title": "Aravalli Mountain Ridge",   "img": "2021/05/view.jpg"},
-            {"theme": "Arrival",      "title": "Gajdwar Sandstone Portal",  "img": "2021/06/Main-Gate.jpg"},
-            {"theme": "Aangans",      "title": "Private Garden Courtyards", "img": "2021/05/cou-02.jpg"},
-            {"theme": "Celebration",  "title": "Mahal Bagh Palace Lawns",   "img": "2021/06/g10.jpg"},
-            {"theme": "Hospitality",  "title": "Swarn Mahal Royal Dining",  "img": "2021/05/dining-01.jpg"},
+            {"roman": "I",   "theme": "Raj Mahal",    "title": "Botanical Fresco Vaults",
+             "desc": "Hand-painted floral motifs and gilded domes crafted by Jaipur's traditional artisans.",
+             "img": "2021/06/g2.jpg"},
+            {"roman": "II",  "theme": "Carved Stone", "title": "Sandstone Jharokhas",
+             "desc": "Lattice-screened balconies and chhatris sculpted in warm honey-toned local sandstone.",
+             "img": "2021/06/g4.jpg"},
+            {"roman": "III", "theme": "Arrival",      "title": "Gajdwar Sandstone Portal",
+             "desc": "Carved Rajputana arches framing the grand arrival into quiet palace courtyards.",
+             "img": "2021/06/Main-Gate.jpg"},
+            {"roman": "IV",  "theme": "Aangans",      "title": "Private Garden Courtyards",
+             "desc": "Checkerboard stone courtyards framed by scalloped Rajputana arches and fountains.",
+             "img": "2021/05/cou-02.jpg"},
+            {"roman": "V",   "theme": "Hospitality",  "title": "Swarn Mahal Royal Dining",
+             "desc": "Hand-painted floral fresco ceilings and royal Rajasthani thalis by chandelier light.",
+             "img": "2021/05/dining-01.jpg"},
         ]
     else:
         kicker = "THE PALACE"
         cards = [
-            {"theme": "Architecture",   "title": "Gajdwar Sandstone Portal",  "img": "2021/06/Main-Gate.jpg"},
-            {"theme": "Private Pools",  "title": "Presidential Villas",       "img": "2021/05/pv04.png"},
-            {"theme": "Ambar Taal",     "title": "Infinity Pool & Baradari",  "img": "2021/06/ambertallpool-img.jpg"},
-            {"theme": "Courtyards",     "title": "Saffron Palace Pavilions",  "img": "2021/06/g4.jpg"},
-            {"theme": "Royal Dining",   "title": "Swarn Mahal Chambers",      "img": "2021/05/dining-01.jpg"},
-            {"theme": "Haveli Aangans", "title": "Courtyard Haveli Suites",   "img": "2021/05/cou-02.jpg"},
-            {"theme": "Durbar Craft",   "title": "Raj Mahal Fresco Hall",     "img": "2021/06/g2.jpg"},
-            {"theme": "Evenings",       "title": "Rajasthani Folk Nights",    "img": "activities/folk-kalbelia.jpg"},
+            {"roman": "I",   "theme": "Architecture",   "title": "Gajdwar Sandstone Portal",
+             "desc": "Carved Rajputana arches framing the grand arrival into quiet palace courtyards.",
+             "img": "2021/06/Main-Gate.jpg"},
+            {"roman": "II",  "theme": "Private Pools",  "title": "Presidential Villas",
+             "desc": "Walled sandstone residences with heated private plunge pools and rose-petal decks.",
+             "img": "2021/05/pv04.png"},
+            {"roman": "III", "theme": "Ambar Taal",     "title": "Infinity Pool & Baradari",
+             "desc": "A mirror-still infinity pool bordered by sandstone pavilions overlooking the hills.",
+             "img": "2021/06/ambertallpool-img.jpg"},
+            {"roman": "IV",  "theme": "Royal Dining",   "title": "Swarn Mahal Chambers",
+             "desc": "Hand-painted floral fresco ceilings and royal Rajasthani thalis by chandelier light.",
+             "img": "2021/05/dining-01.jpg"},
+            {"roman": "V",   "theme": "Haveli Aangans", "title": "Courtyard Haveli Suites",
+             "desc": "Private scalloped-arch verandas opening onto checkerboard stone aangans.",
+             "img": "2021/05/cou-02.jpg"},
         ]
 
-    col_a = ""
-    col_b = ""
+    total = len(cards)
+    stroll_href = u("royal-heritage-stroll")
+    blades = ""
     for i, c in enumerate(cards):
-        card_html = (
-            f'<article class="sc-card">'
-            f'<div class="sc-frame fr">{img(c["img"], c["title"], eager=(i < 4), cls="sc-img")}</div>'
-            f'<div class="sc-card-body">'
-            f'<p class="sc-card-lbl">{c["theme"]}</p>'
-            f'<h3 class="sc-card-title">{c["title"]}</h3>'
+        act = " is-active" if i == 0 else ""
+        blades += (
+            f'<a class="pav-blade{act}" href="{stroll_href}" data-pav-idx="{i}" aria-label="{e(c["title"])} — Royal Palace Stroll">'
+            f'{img(c["img"], c["title"], eager=True, cls="pav-img")}'
+            f'<div class="pav-rail" aria-hidden="true">'
+            f'<span class="pav-roman">{c["roman"]}</span>'
+            f'<span class="pav-rail-lbl">{c["theme"]}</span>'
             f'</div>'
-            f'</article>'
+            f'<div class="pav-info">'
+            f'<p class="pav-tag">{c["roman"]} &middot; {c["theme"]}</p>'
+            f'<h3 class="pav-title">{c["title"]}</h3>'
+            f'<p class="pav-desc">{c["desc"]}</p>'
+            f'</div>'
+            f'</a>'
         )
-        if i % 2 == 0:
-            col_a += card_html
-        else:
-            col_b += card_html
 
     return (
         f'<section class="story-chronicle" id="story">'
-        f'<div class="sc-layout">'
-        f'<div class="sc-sticky">'
-        f'{ORN_L}'
+        f'<div class="pav-wrap">'
+        f'<div class="pav-head">'
+        f'<div class="pav-head-l">'
         f'<p class="lbl sc-kicker">{kicker}</p>'
         f'<h2 class="sc-title" data-split>{title_html}</h2>'
-        f'<p class="sc-p" data-split="text">{text}</p>'
-        f'<div class="sc-cta">{cta}</div>'
         f'</div>'
-        f'<div class="sc-gallery">'
-        f'<div class="sc-col sc-col-a">{col_a}</div>'
-        f'<div class="sc-col sc-col-b">{col_b}</div>'
+        f'<div class="pav-head-r">'
+        f'<p class="sc-p" data-split="text">{text}</p>'
+        f'</div>'
+        f'</div>'
+        f'<div class="pav-blades" data-pav-track>{blades}</div>'
+        f'<div class="pav-foot">'
+        f'<div class="sc-cta">{cta}</div>'
+        f'<div class="pav-prog" aria-label="Chapter progress">'
+        f'<span class="pav-count" data-pav-count>01 / 0{total}</span>'
+        f'<div class="pav-bar"><span class="pav-fill" data-pav-fill></span></div>'
+        f'</div>'
         f'</div>'
         f'</div></section>'
     )
@@ -531,8 +560,10 @@ def day_clock_section():
     return f"""
 <section class="day-clock-section" id="experiences" data-fade>
   <div class="dcs-eyebrow">
-    {ORN_L}
-    <h2 class="dcs-heading">A Day at the Palace</h2>
+    <div class="dcs-eyebrow-l">
+      <p class="lbl">Daily Rhythm</p>
+      <h2 class="dcs-heading">A Day at the Palace</h2>
+    </div>
     <p class="dcs-sub">From morning light across the Aravallis to unhurried evenings beneath the stars.</p>
   </div>
   <div class="dcs-inner">
@@ -545,6 +576,9 @@ def day_clock_section():
           </g>
           <g id="dcsMinHand" style="transform:rotate(180deg);transform-origin:100px 100px;transition:transform 1.1s cubic-bezier(0.22,1,0.36,1)">
             <line x1="100" y1="112" x2="100" y2="30" stroke="#9C7832" stroke-width="1.15" stroke-linecap="round"/>
+          </g>
+          <g id="dcsSecHand" style="transform:rotate(0deg);transform-origin:100px 100px">
+            <line x1="100" y1="114" x2="100" y2="24" stroke="#B8964D" stroke-width="0.65" stroke-linecap="round" opacity="0.85"/>
           </g>
           <circle cx="100" cy="100" r="2.8" fill="#322B26"/>
         </svg>
@@ -573,12 +607,13 @@ def day_clock_section():
     var dots=[].slice.call(section.querySelectorAll('.dcs-dot'));
     var hourHand=section.querySelector('#dcsHourHand');
     var minHand=section.querySelector('#dcsMinHand');
+    var secHand=section.querySelector('#dcsSecHand');
     var timePeriod=section.querySelector('#dcsTimePeriod');
     var timeVal=section.querySelector('#dcsTimeVal');
-    var DURATION=6000;
+    var DURATION=4200;
     var current=0;
     var timer=null;
-    var hovered=false;
+    var paused=false;
     var currentHourRot=SLOTS[0].angle_h;
     var currentMinRot=SLOTS[0].angle_m;
 
@@ -609,22 +644,34 @@ def day_clock_section():
     function startTimer(){{
       clearTimeout(timer);
       timer=setTimeout(function(){{
-        if(!hovered)showSlot(current+1);
+        if(!paused)showSlot(current+1);
         startTimer();
       }},DURATION);
+    }}
+
+    /* Continuous horological sweep on the gold second hand */
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    if(secHand&&!reduce){{
+      var t0=performance.now();
+      (function tick(now){{
+        var deg=((now-t0)/1000)*36; /* smooth 10-second horological sweep */
+        secHand.style.transform='rotate('+(deg%360).toFixed(2)+'deg)';
+        requestAnimationFrame(tick);
+      }})(t0);
     }}
 
     dots.forEach(function(d,i){{
       d.addEventListener('click',function(){{showSlot(i);startTimer();}});
     }});
 
-    section.addEventListener('mouseenter',function(){{hovered=true;clearTimeout(timer);}});
-    section.addEventListener('mouseleave',function(){{hovered=false;startTimer();}});
+    var dotsWrap=section.querySelector('.dcs-dots');
+    if(dotsWrap){{
+      dotsWrap.addEventListener('mouseenter',function(){{paused=true;}});
+      dotsWrap.addEventListener('mouseleave',function(){{paused=false;startTimer();}});
+    }}
 
     showSlot(0);
-    if(typeof ScrollTrigger!=='undefined'){{
-      ScrollTrigger.create({{trigger:'#experiences',start:'top 75%',once:true,onEnter:startTimer}});
-    }}else{{setTimeout(startTimer,800);}}
+    startTimer();
   }})();
   </script>
 </section>"""
@@ -761,34 +808,199 @@ def royal_expedition_section():
 </section>"""
 
 def itinerary(title_html, text, cta):
-    landmarks = [
-        ("Amber Fort", "12 km", "assets/img/jaipur/amber-fort.jpg", "Amber Fort rising above Maota Lake and Aravalli ramparts"),
-        ("Jal Mahal", "15 km", "assets/img/jaipur/jal-mahal.jpg", "Jal Mahal water palace floating on Man Sagar Lake"),
-        ("Hawa Mahal", "19 km · Pink City", "assets/img/jaipur/hawa-mahal.jpg", "Hawa Mahal Palace of Winds terracotta facade in walled Pink City"),
-        ("City Palace", "19 km · Pink City", "assets/img/jaipur/city-palace.jpg", "Chandra Mahal tower at City Palace in the walled Pink City"),
+    stops = [
+        {
+            "name": "The Vijayran Palace",
+            "short": "Vijayran Palace",
+            "dist": "0 km · Kukas",
+            "drive": "Your Royal Sanctuary",
+            "note": "Secluded Aravalli foothills estate along NH-8, twelve kilometres north of Amber Fort.",
+            "img": "media/wp-content/uploads/2021/06/Main-Gate.jpg",
+            "x": 745, "y": 132, "xp": 81.0, "yp": 21.3, "home": True,
+            "ico": '<path d="M12 3v2M6 12c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M4 12h16M6.5 12v7M12 12v7M17.5 12v7M3 19h18"/>',
+        },
+        {
+            "name": "Amber Fort",
+            "short": "Amber Fort",
+            "dist": "12 km",
+            "drive": "18 min drive",
+            "note": "16th-century Kachhwaha hilltop citadel celebrated for the Sheesh Mahal and Maota Lake.",
+            "img": "assets/img/jaipur/amber-fort.jpg",
+            "x": 545, "y": 248, "xp": 59.2, "yp": 40.0, "home": False,
+            "ico": '<path d="M3 19h18M5 19V9l3-2 3 2v10M13 19V7l3-2 3 2v12M8 13v2M16 11v2"/>',
+        },
+        {
+            "name": "Jal Mahal",
+            "short": "Jal Mahal",
+            "dist": "15 km",
+            "drive": "25 min drive",
+            "note": "Sandstone water palace floating serenely on Man Sagar Lake beneath the Aravalli ridge.",
+            "img": "assets/img/jaipur/jal-mahal.jpg",
+            "x": 400, "y": 352, "xp": 43.5, "yp": 56.8, "home": False,
+            "ico": '<path d="M5 15V10h14v5M8 10c0-2 1.8-3.5 4-3.5s4 1.5 4 3.5M3 17.5c2-1 4-1 6 0s4 1 6 0 4-1 6 0M5 20.5c2-.8 4-.8 6 0s4 .8 6 0"/>',
+        },
+        {
+            "name": "Hawa Mahal",
+            "short": "Hawa Mahal",
+            "dist": "19 km · Pink City",
+            "drive": "35 min drive",
+            "note": "The iconic 1799 Palace of Winds with 953 hand-carved terracotta jharokha lattices.",
+            "img": "assets/img/jaipur/hawa-mahal.jpg",
+            "x": 252, "y": 462, "xp": 27.4, "yp": 74.5, "home": False,
+            "ico": '<path d="M4 19h16M5 19v-4h14v4M7 15v-4h10v4M9 11V7.5L12 5l3 2.5V11M12 3v2"/>',
+        },
+        {
+            "name": "City Palace",
+            "short": "City Palace",
+            "dist": "19 km · Pink City",
+            "drive": "35 min drive",
+            "note": "Chandra Mahal courtyards, Pitam Niwas Chowk gates, and royal Jaipur textile galleries.",
+            "img": "assets/img/jaipur/city-palace.jpg",
+            "x": 156, "y": 518, "xp": 17.0, "yp": 83.5, "home": False,
+            "ico": '<path d="M3 19h18M6 19v-7h12v7M9 12V8h6v4M10.5 8c0-1.5 1.5-3 1.5-3s1.5 1.5 1.5 3M10 19v-3.5a2 2 0 0 1 4 0V19"/>',
+        },
     ]
-    cards = "".join(
-        f'<a class="itin-card" href="{u("top-holiday-resort-in-jaipur-for-family")}">'
-        f'<div class="itin-strip fr"><img src="{P.R}{img_path}" alt="{e(alt)}" decoding="async"></div>'
-        f'<div class="itin-cap">'
-        f'<span class="itin-name">{e(name)}</span>'
-        f'<span class="itin-dist">{e(dist)}</span>'
-        f'</div>'
-        f'</a>'
-        for name, dist, img_path, alt in landmarks
+
+    rows_html = "".join(
+        f'<button type="button" class="rm-stop{" is-active" if i == 1 else ""}" data-rm-idx="{i}" aria-pressed="{"true" if i == 1 else "false"}">'
+        f'<span class="rm-stop-n">0{i + 1}</span>'
+        f'<span class="rm-stop-name">{e(s["name"])}</span>'
+        f'<i aria-hidden="true"></i>'
+        f'<span class="rm-stop-dist">{e(s["dist"])}</span>'
+        f'</button>'
+        for i, s in enumerate(stops)
     )
-    return (
-        f'<section class="itin" id="itinerary">'
-        f'<div class="itin-copy">'
-        f'{ORN_L}'
-        f'<p class="lbl">Nearby Heritage</p>'
-        f'<h2 class="t-m" data-split>{title_html}</h2>'
-        f'<p class="p" data-split="text">{text}</p>'
-        f'{cta}'
-        f'</div>'
-        f'<div class="itin-mosaic" aria-label="Jaipur Heritage Landmarks from The Vijayran Palace">{cards}</div>'
-        f'</section>'
+
+    pins_html = "".join(
+        f'<button type="button" class="iso-pin{" is-active" if i == 1 else ""}{" is-home" if s["home"] else ""}" '
+        f'style="left:{s["xp"]}%;top:{s["yp"]}%" '
+        f'data-rm-pin="{i}" data-x="{s["x"]}" data-y="{s["y"]}" '
+        f'data-name="{e(s["name"])}" data-dist="{e(s["dist"])}" data-drive="{e(s["drive"])}" '
+        f'data-note="{e(s["note"])}" data-img="{P.R}{e(s["img"])}" '
+        f'aria-label="{e(s["name"])} — {e(s["dist"])}">'
+        f'<span class="iso-pin-shadow" aria-hidden="true"></span>'
+        f'<span class="iso-pin-stand">'
+        f'<span class="iso-pin-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{s["ico"]}</svg></span>'
+        f'<span class="iso-pin-tag"><b>{e(s["short"])}</b><small>{e(s["dist"])}</small></span>'
+        f'<span class="iso-pin-stem" aria-hidden="true"></span>'
+        f'</span>'
+        f'<span class="iso-pin-base" aria-hidden="true"></span>'
+        f'</button>'
+        for i, s in enumerate(stops)
     )
+
+    s_init = stops[1]
+    return f"""<section class="itin" id="itinerary">
+  <div class="itin-copy">
+    <p class="lbl">2.5D Royal Cartography &middot; Jaipur</p>
+    <h2 class="t-m" data-split>{title_html}</h2>
+    <p class="p" data-split="text">{text}</p>
+    <div class="rm-list" role="tablist" aria-label="Jaipur Royal Route Landmarks">{rows_html}</div>
+    <div class="itin-act">{cta}</div>
+  </div>
+  <div class="iso-stage" data-royal-map>
+    <!-- 2.5D Isometric Tilted Terrain Diorama -->
+    <div class="iso-viewport">
+      <div class="iso-plate" id="isoPlate">
+        <svg class="iso-svg" viewBox="0 0 920 620" role="img" aria-label="2.5D Isometric terrain map from The Vijayran Palace across the Aravalli hills to Amber Fort, Jal Mahal, Hawa Mahal, and City Palace">
+          <defs>
+            <linearGradient id="isoGround" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="var(--iso-ground-a)"/>
+              <stop offset="100%" stop-color="var(--iso-ground-b)"/>
+            </linearGradient>
+            <linearGradient id="isoLakeG" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="var(--iso-lake-a)"/>
+              <stop offset="100%" stop-color="var(--iso-lake-b)"/>
+            </linearGradient>
+            <filter id="isoGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="3.5" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <!-- Sculpted Terrain Surface & Cartographic Grid -->
+          <rect x="0" y="0" width="920" height="620" fill="url(#isoGround)"/>
+          <g stroke="var(--iso-grid)" stroke-width="0.8">
+            <line x1="0" y1="155" x2="920" y2="155"/><line x1="0" y1="310" x2="920" y2="310"/><line x1="0" y1="465" x2="920" y2="465"/>
+            <line x1="230" y1="0" x2="230" y2="620"/><line x1="460" y1="0" x2="460" y2="620"/><line x1="690" y1="0" x2="690" y2="620"/>
+          </g>
+          <rect x="16" y="16" width="888" height="588" fill="none" stroke="var(--iso-border)" stroke-width="1"/>
+
+          <!-- Faceted 2.5D Aravalli Mountain Ridges (Sunlit & Shaded Faces) -->
+          <g class="iso-hills">
+            <!-- NE Kukas Aravalli Peaks -->
+            <polygon points="560,115 675,28 730,108" fill="var(--iso-hill-lt)"/>
+            <polygon points="675,28 820,82 730,108" fill="var(--iso-hill-dk)"/>
+            <polygon points="735,105 845,32 910,126" fill="var(--iso-hill-lt)"/>
+            <polygon points="845,32 920,108 910,126" fill="var(--iso-hill-dk)"/>
+            <!-- NW Nahargarh & Jaigarh Escarpment -->
+            <polygon points="54,238 195,142 268,236" fill="var(--iso-hill-lt)"/>
+            <polygon points="195,142 365,204 268,236" fill="var(--iso-hill-dk)"/>
+            <polygon points="285,222 418,122 492,205" fill="var(--iso-hill-lt)"/>
+            <polygon points="418,122 548,178 492,205" fill="var(--iso-hill-dk)"/>
+            <!-- Soft Contour Echo Lines -->
+            <path d="M 520 135 C 625 98, 740 112, 900 158" fill="none" stroke="var(--iso-contour)" stroke-width="1"/>
+            <path d="M 38 272 C 155 244, 295 268, 435 218" fill="none" stroke="var(--iso-contour)" stroke-width="1"/>
+          </g>
+          <text class="iso-geo" x="775" y="156" text-anchor="middle">ARAVALLI PEAKS</text>
+          <text class="iso-geo" x="210" y="264" text-anchor="middle">NAHARGARH RIDGE</text>
+
+          <!-- Shimmering Man Sagar Lake -->
+          <g class="iso-lake">
+            <path d="M 322 332 C 350 302, 432 298, 472 326 C 498 344, 488 386, 446 398 C 398 412, 336 398, 318 370 C 306 352, 310 342, 322 332 Z"
+                  fill="url(#isoLakeG)" stroke="var(--iso-lake-edge)" stroke-width="1.2"/>
+            <path class="iso-ripple" d="M 352 346 Q 388 338 424 346" fill="none" stroke="var(--iso-ripple)" stroke-width="1.1" stroke-linecap="round"/>
+            <path class="iso-ripple" d="M 366 368 Q 405 361 444 368" fill="none" stroke="var(--iso-ripple)" stroke-width="1.1" stroke-linecap="round"/>
+            <text class="iso-water" x="405" y="388" text-anchor="middle">Man Sagar Lake</text>
+          </g>
+
+          <!-- Walled Pink City Terracotta Quarter -->
+          <g class="iso-city">
+            <rect x="86" y="432" width="226" height="142" fill="var(--iso-city-bg)" stroke="var(--iso-city-line)" stroke-width="1"/>
+            <line x1="161" y1="432" x2="161" y2="574" stroke="var(--iso-city-line)" stroke-width="0.8"/>
+            <line x1="236" y1="432" x2="236" y2="574" stroke="var(--iso-city-line)" stroke-width="0.8"/>
+            <line x1="86" y1="480" x2="312" y2="480" stroke="var(--iso-city-line)" stroke-width="0.8"/>
+            <line x1="86" y1="528" x2="312" y2="528" stroke="var(--iso-city-line)" stroke-width="0.8"/>
+          </g>
+          <text class="iso-geo" x="200" y="592" text-anchor="middle">WALLED PINK CITY</text>
+
+          <!-- Royal Compass Emblem -->
+          <g transform="translate(86,86)" stroke="var(--iso-compass)" fill="none" stroke-width="1">
+            <circle r="28" stroke-dasharray="2 3" stroke-opacity="0.55"/>
+            <circle r="19"/>
+            <path d="M0-24 L4-4 L24 0 L4 4 L0 24 L-4 4 L-24 0 L-4-4 Z" fill="var(--iso-compass-fill)"/>
+            <text x="0" y="-31" text-anchor="middle" class="iso-comp-n">N</text>
+          </g>
+
+          <!-- Royal Highway Base & Glowing Gold Route -->
+          <path id="itinRouteBase" d="M 745 132 C 675 152, 608 202, 545 248 C 482 292, 452 316, 400 352 C 344 392, 300 426, 252 462 C 216 488, 184 504, 156 518"
+                fill="none" stroke="var(--iso-road-base)" stroke-width="2.4" stroke-dasharray="5 6" stroke-linecap="round"/>
+          <path id="itinRouteTrail" d="M 745 132 C 675 152, 608 202, 545 248 C 482 292, 452 316, 400 352 C 344 392, 300 426, 252 462 C 216 488, 184 504, 156 518"
+                fill="none" stroke="var(--iso-route)" stroke-width="3.2" stroke-linecap="round" filter="url(#isoGlow)"/>
+
+          <!-- Gliding Golden Traveler Orb -->
+          <g id="itinMarker" transform="translate(545,248)" aria-hidden="true">
+            <circle r="12" fill="var(--iso-route)" fill-opacity="0.24"/>
+            <circle r="5" fill="var(--iso-route)" stroke="#FAF8F4" stroke-width="1.4"/>
+          </g>
+        </svg>
+
+        <!-- 5 Upright 3D Monument Markers standing off the tilted terrain -->
+        <div class="iso-pins">{pins_html}</div>
+      </div>
+    </div>
+
+    <!-- Floating Landmark Dossier Card -->
+    <aside class="iso-card" aria-live="polite">
+      <div class="iso-card-im"><img id="rmCardImg" src="{P.R}{e(s_init['img'])}" alt="{e(s_init['name'])}" decoding="async"></div>
+      <div class="iso-card-body">
+        <p class="iso-card-meta"><span id="rmCardDist">{e(s_init['dist'])}</span> &middot; <span id="rmCardDrive">{e(s_init['drive'])}</span></p>
+        <h3 class="iso-card-title" id="rmCardTitle">{e(s_init['name'])}</h3>
+        <p class="iso-card-note" id="rmCardNote">{e(s_init['note'])}</p>
+      </div>
+    </aside>
+  </div>
+</section>"""
 
 def guest_voices():
     slides = ""
@@ -847,7 +1059,6 @@ def in_the_media():
         f'<div class="press-head" data-fade>'
         f'<div class="press-head-top">'
         f'<div class="press-head-l">'
-        f'{ORN_L}'
         f'<p class="lbl">In the Media</p>'
         f'<h2 class="t-m" data-split>Press &amp; <span class="soft">Editorial Features</span></h2>'
         f'</div>'
@@ -897,6 +1108,48 @@ def ph(label, title_html):
 
 def room_items(rooms):
     return [{"img": r["card"], "title": r["name"], "meta": r["count"], "text": r["short"], "link_label": "Discover more", "href": u(r["slug"])} for r in rooms]
+
+WEDDING_REELS_DATA = (
+    ("reel-1", "kh.weddingstories", "https://www.instagram.com/reel/Dgfh2V0uOlM/"),
+    ("reel-2", "hariom_clicks", "https://www.instagram.com/reel/DdLRb7LS5pe/"),
+    ("reel-4", "mohnaandcompany_jaipur", "https://www.instagram.com/reel/DZ4zTLvScKG/"),
+    ("reel-5", "gala_events_9588872008", "https://www.instagram.com/reel/DbqLieqv_CE/"),
+    ("reel-6", "puneetbhojwaniphotography", "https://www.instagram.com/reel/Dak8V_EBm0j/"),
+    ("reel-7", "karwaan_weddings", "https://www.instagram.com/reel/DZ-FTIVM08M/"),
+)
+
+def wedding_reels_band(standalone=False):
+    cards_html = "".join(
+        f'<article class="hw-reel-card" data-reel-card>'
+        f'<div class="hw-reel-frame">'
+        f'<video class="hw-reel-vid" src="{P.R}media/wp-content/uploads/wedding-reels/{fn}.mp4" '
+        f'poster="{P.R}media/wp-content/uploads/wedding-reels/{fn}.jpg" '
+        f'autoplay muted loop playsinline preload="metadata"></video>'
+        f'<span class="hw-reel-audio" aria-hidden="true">'
+        f'<svg class="ic-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>'
+        f'<svg class="ic-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>'
+        f'</span>'
+        f'</div>'
+        f'<div class="hw-reel-credit-row">'
+        f'<a class="hw-reel-credit" href="{ig_url}" target="_blank" rel="noopener noreferrer">@{handle}</a>'
+        f'</div>'
+        f'</article>'
+        for fn, handle, ig_url in WEDDING_REELS_DATA
+    )
+    inner = (
+        f'<div class="hw-reels-band" id="weddingReels" aria-label="Live wedding films from The Vijayran Palace">'
+        f'<div class="hw-reels-head">'
+        f'<div><p class="lbl">Live Wedding Films</p><h3 class="hw-reels-title">Celebrations in Motion</h3></div>'
+        f'<div class="hw-reels-head-r">'
+        f'<p class="hw-reels-sub">Real wedding reels filmed across the palace lawns, haveli courtyards, and starlit amphitheatre.</p>'
+        f'<div class="hw-reels-arrows">'
+        f'<button type="button" class="hw-reels-arr" data-reels-prev aria-label="Previous wedding reels">&#8592;</button>'
+        f'<button type="button" class="hw-reels-arr" data-reels-next aria-label="Next wedding reels">&#8594;</button>'
+        f'</div></div></div>'
+        f'<div class="hw-reels-rail" data-reels-rail>{cards_html}</div>'
+        f'</div>'
+    )
+    return f'<section class="hw-reels-page-sec">{inner}</section>' if standalone else inner
 
 def wedding_home():
     venues = [
@@ -972,8 +1225,10 @@ def wedding_home():
     return f"""<section class="home-wedding" id="weddings">
   <div class="hw-inner">
     <div class="hw-header" data-fade>
-      {ORN_L}
-      <h2 class="hw-title" data-split>Weddings at the Palace</h2>
+      <div class="hw-header-l">
+        <p class="lbl">Destination Weddings</p>
+        <h2 class="hw-title" data-split>Weddings at the Palace</h2>
+      </div>
       <p class="hw-lead" data-split="text">Seven palatial settings framed by heritage architecture and the quiet Aravalli hills.</p>
     </div>
 
@@ -1036,6 +1291,7 @@ def wedding_home():
         for ri, chunk in enumerate((WEDDING_GALLERY[:12], WEDDING_GALLERY[12:24]))
     )}
   </div>
+  {wedding_reels_band(standalone=False)}
 </section>"""
 
 KOS_MINAR_SVG = (
@@ -1429,16 +1685,16 @@ def build():
          "Explore how The Vijayran Palace in Kukas takes architectural inspiration from Amber Fort, Jal Mahal, Hawa Mahal, City Palace, Gaitore and Nahargarh—plus distances and a full property tour.", stroll_body, light=True)
 
     # WEDDINGS
-    venue_items = [{"img": "wedding-drive/mahalbagh-ceremony-night.jpg", "name": "Vijayran Mahal Bagh", "tag": "1,000–1,500 guests", "text": "The grand front lawn, for the largest celebrations under the open sky."},
-                   {"img": "wedding-drive/sangeet-truss-stage.jpg", "name": "Rang Mahal", "tag": "400–500 guests", "text": "An inbuilt stage with a heritage backdrop and gardens."},
-                   {"img": "wedding-drive/rajmahal-chandelier-dome.jpg", "name": "Raj Mahal", "tag": "250–300 guests", "text": "Our grand banquet, styled with royal tapestry and artistic décor."},
-                   {"img": "wedding-drive/haldi-peacock-portal.jpg", "name": "Courtyards & Pool", "tag": "100–250 guests", "text": "Char Bagh's fountain square, the Trantal pool area, the Royal Courtyard and Haveli Chowk: intimate settings for Mehendi, Haldi and musical nights."}]
+    venue_items = [{"img": "wedding-drive/dusk-mandap-chandelier.jpg", "name": "Vijayran Mahal Bagh", "tag": "1,000–1,500 guests", "text": "The grand front lawn, for the largest celebrations under the open sky."},
+                   {"img": "wedding-drive/sangeet-palace-reception.jpg", "name": "Rang Mahal", "tag": "400–500 guests", "text": "An inbuilt stage with a heritage backdrop and gardens."},
+                   {"img": "wedding-drive/couple-chandelier-hall.jpg", "name": "Raj Mahal", "tag": "250–300 guests", "text": "Our grand banquet, styled with royal tapestry and artistic décor."},
+                   {"img": "wedding-drive/haldi-poolside-parasols.jpg", "name": "Courtyards & Pool", "tag": "100–250 guests", "text": "Char Bagh's fountain square, the Trantal pool area, the Royal Courtyard and Haveli Chowk: intimate settings for Mehendi, Haldi and musical nights."}]
     for v in venue_items: v["acts"] = [("Enquire", "#enquire", "gold")]
-    wex = [("Pre-wedding shoots","wedding-drive/prewed-shadow-gallery.jpg","Architecture, lush greenery, jharokas, the rugged hills and poolside sunsets: every frame is a royal portrait."),
-           ("Mehendi & Haldi","wedding-drive/haldi-floral-arch.jpg","A Haldi ceremony in our lush gardens, or a Mehendi in the royal aangan-style courtyard."),
-           ("Musical nights","wedding-drive/sangeet-chandelier-gate.jpg","A scintillating musical night with a band or DJ right beside the pool."),
-           ("Exclusive cultural show","wedding-drive/sangeet-fairylight-tunnel.jpg","On-demand folk songs, folk dances and the much-loved Ghoomar, exclusively for your guests."),
-           ("Wedding feasts","wedding-drive/sangeet-buffet-glow.jpg","Our chefs craft menus with you, from Awadhi and Hyderabadi delicacies to contemporary cuisine.")]
+    wex = [("Pre-wedding shoots","wedding-drive/prewed-checkered-aerial.jpg","Architecture, lush greenery, jharokas, the rugged hills and poolside sunsets: every frame is a royal portrait."),
+           ("Mehendi & Haldi","wedding-drive/haldi-saffron-mandap.jpg","A Haldi ceremony in our lush gardens, or a Mehendi in the royal aangan-style courtyard."),
+           ("Musical nights","wedding-drive/sangeet-velvet-lounge.jpg","A scintillating musical night with a band or DJ right beside the pool."),
+           ("Exclusive cultural show","wedding-drive/couple-lantern-twilight.jpg","On-demand folk songs, folk dances and the much-loved Ghoomar, exclusively for your guests."),
+           ("Wedding feasts","wedding-drive/palace-crest-night-feast.jpg","Our chefs craft menus with you, from Awadhi and Hyderabadi delicacies to contemporary cuisine.")]
     vt = "".join(f'<tr><td>{n}</td><td class="n">{c} guests</td><td>{d}</td></tr>' for n, c, d in VENUES)
     form = f"""<section class="split" id="enquire"><div><h2 class="h-m" data-split>Plan your celebration</h2><p class="p-l" data-split="text">Tell us about your event and our weddings team will be in touch.</p>
 <p class="p-l" style="margin-top:2rem;color:var(--brown)">Weddings &amp; events<br><a class="ul" href="tel:{TEL_EVENTS}">{PHONE_EVENTS}</a><br><a class="ul" href="mailto:{EMAIL_SALES}">{EMAIL_SALES}</a></p></div>
@@ -1449,16 +1705,33 @@ def build():
 <label>Phone*<input type="tel" name="phone" required autocomplete="tel"></label><label>Rooms required<input type="number" name="rooms" min="0"></label>
 <label class="full">Message<textarea name="message"></textarea></label><div class="full"><button class="btn btn-dark" type="submit">{roll('Send enquiry')}</button></div></form>
 <p class="form-ok">Thank you. Our weddings team will contact you shortly.</p></div></section>"""
-    w_rail_paths = [p for _, _, p, _ in WEDDING_GALLERY[:14]]
-    w_rail_alts = [c for _, _, _, c in WEDDING_GALLERY[:14]]
-    body = (hero("wedding-drive/sangeet-court-twilight.jpg", "Weddings like the kings and queens of yesteryear", "Destination weddings")
+    w_drive_rail = [
+        ("wedding-drive/haldi-marigold-backdrop.jpg", "Marigold floral Haldi stage in the palace gardens"),
+        ("wedding-drive/haldi-terrace-brunch.jpg", "Sunlit Haldi terrace brunch at The Vijayran Palace"),
+        ("wedding-drive/courtyard-chiavari-seating.jpg", "Royal courtyard banquet seating with golden chairs"),
+        ("wedding-drive/couple-courtyard-sunset.jpg", "Couple portrait in the sandstone courtyard at sunset"),
+        ("wedding-drive/haldi-rose-petals.jpg", "Rose-petal courtyard celebration at the palace"),
+        ("wedding-drive/prewed-arches.jpg", "Pre-wedding portrait beneath hand-carved sandstone arches"),
+        ("wedding-drive/courtyard-lounge-haldi.jpg", "Festive daytime courtyard lounge for Mehendi and Haldi"),
+        ("wedding-drive/sangeet-floral-sofa.jpg", "Illuminated floral stage seating for evening Sangeet"),
+        ("wedding-drive/prewed-balcony-frame.jpg", "Sandstone jharokha balcony portrait at The Vijayran Palace"),
+        ("wedding-drive/prewed-teal-fresco.jpg", "Heritage fresco chamber pre-wedding portrait"),
+        ("wedding-drive/mahalbagh-ceremony-night.jpg", "Starlit royal wedding ceremony on Vijayran Mahal Bagh lawn"),
+        ("wedding-drive/rajmahal-chandelier-dome.jpg", "Chandelier-lit dome inside Raj Mahal Grand Banquet"),
+        ("wedding-drive/haldi-floral-arch.jpg", "Floral arch walkway for daytime palace celebrations"),
+        ("wedding-drive/sangeet-fairylight-tunnel.jpg", "Fairy-light canopy tunnel leading to evening festivities"),
+    ]
+    w_rail_paths = [p for p, _ in w_drive_rail]
+    w_rail_alts = [c for _, c in w_drive_rail]
+    body = (hero("wedding-drive/mahalbagh-mandap-night.jpg", "Weddings like the kings and queens of yesteryear", "Destination weddings")
       + intro('More amazing than its <span class="soft">photographs</span> can describe.',
               "<p>Medieval interiors for a palatial royal wedding, and sprawling manicured gardens for starlit outdoor ceremonies. Whether it is a contemporary celebration, a traditional Hindu wedding, a Christian ceremony or a nikah, you can trust The Vijayran Palace to weave its magic.</p>"
               "<p>Across seven distinct indoor and outdoor venues accommodating from 100 to 1,500 guests, our creative planners, master chefs and palace concierges choreograph every ritual from the welcoming baraat to the final farewell.</p>", kicker="ROYAL CELEBRATIONS &middot; SEVEN PALATIAL VENUES")
-      + feature("wedding-drive/courtyard-red-carpet.jpg", "Themes & décor", "Awe-inspiring themes, curated by our creative team",
+      + feature("wedding-drive/courtyard-floral-canopy.jpg", "Themes & décor", "Awe-inspiring themes, curated by our creative team",
                 "Royal tapestry, artistic décor and an exotic ambience. Rustic, authentic feasts, exotic backdrops for pre- and post-wedding shoots, themed décor and a lovely musical night: you ask, and The Vijayran Palace provides.", ("Send an enquiry", "#enquire"))
       + stack("Venues", "Seven venues across the palace, from intimate courtyards for 100 guests to the grand Vijayran Mahal Bagh for up to 1,500.", venue_items)
       + experiences("Celebrations", "From the first Haldi to the last dance, every ritual has its setting at The Vijayran Palace.", [{"img": p, "title": t, "text": d} for t, p, d in wex])
+      + wedding_reels_band(standalone=True)
       + f'<section class="split"><div><h2 class="h-m" data-split>Venues &amp; capacity</h2></div><table class="venues"><thead><tr><th>Venue</th><th>Capacity</th><th>Setting</th></tr></thead><tbody>{vt}</tbody></table></section>'
       + quote(2) + form + gallery(w_rail_paths, w_rail_alts, title="Wedding celebrations")
       + f'<div class="gal-more-cta">{btn("View Complete Wedding Gallery", u("heritage-wedding-resort-jaipur-rajasthan") + "#wedding-gallery", "dark")}</div>')
